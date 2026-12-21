@@ -1,0 +1,13 @@
+{
+  "name": "skelvo-stream-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node test/flow.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.176.0"
+  }
+}

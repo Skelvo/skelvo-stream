@@ -189,10 +189,17 @@
   O.params = function(defaults, cb){
     var p = {};
     new URLSearchParams(location.search).forEach(function(v, k){ p[k] = v; });
+    // clés (connexion Skelvo, StreamElements) : après le #, jamais envoyées au serveur web
+    var hp = new URLSearchParams(location.hash.slice(1));
+    if (hp.get('k')) O.authKey = hp.get('k');
+    if (hp.get('se')) O.seKey = hp.get('se');
+    if (O.authKey) p.k = O.authKey; if (O.seKey) p.se = O.seKey;
     cb(Object.assign({}, defaults, p), false);
     window.addEventListener('message', function(e){
       if (e.origin !== location.origin || e.source !== window.parent || window.parent === window || !e.data || e.data.type !== 'sk-params' || typeof e.data.params !== 'object') return;
-      cb(Object.assign({}, defaults, e.data.params), true);
+      var q = Object.assign({}, defaults, e.data.params);
+      if (O.authKey) q.k = O.authKey; if (O.seKey) q.se = O.seKey;
+      cb(q, true);
     });
   };
 

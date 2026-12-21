@@ -215,7 +215,8 @@
       if (source) source.close();
       extra.forEach(function(x){ if (x) x.close(); }); extra = [];
       if (sk !== 'demo'){
-        if (P.tk) extra.push(SKT.eventsub(P.tk, { event: onEvent, authStatus: function(st, i){ SKO.tellParent('auth-' + st, i || {}); } }));
+        if (P.k) extra.push(SKT.skelvo(P.k, { event: onEvent, authStatus: function(st){ SKO.tellParent('auth-' + st, {}); } }));
+        else if (P.tk) extra.push(SKT.eventsub(P.tk, { event: onEvent, authStatus: function(st, i){ SKO.tellParent('auth-' + st, i || {}); } }));
         if (P.se) extra.push(SKT.streamelements(P.se, { event: onEvent }));
       }
       queue = [];

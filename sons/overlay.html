@@ -82,7 +82,7 @@
   function onMessage(m){
     var t = table();
     // récompense de points de chaîne : le message est le nom du son
-    if (m.rewardId && P.tk) return;
+    if (m.rewardId && (P.k || P.tk)) return;
     if (m.rewardId && P.rewards === '1'){
       var r = t[String(m.text || '').toLowerCase().replace(/^!/, '').trim().split(/\s+/)[0]];
       if (r) trigger(r, m.name, m.isMod, true);
@@ -109,7 +109,7 @@
       var h = { status: function(s, ch){ SKO.tellParent(s, { channel: ch }); }, message: onMessage };
       (window.__extra || []).forEach(function(x){ if (x) x.close(); }); window.__extra = [];
       // connexion Twitch : une récompense de points dont le titre est le nom d'un son (ou sa commande) le joue
-      if (sk !== 'demo' && P.tk) window.__extra.push(SKT.eventsub(P.tk, { event: function(e){
+      if (sk !== 'demo' && (P.k || P.tk)) window.__extra.push((P.k ? SKT.skelvo.bind(null, P.k) : SKT.eventsub.bind(null, P.tk))({ event: function(e){
         if (e.type !== 'reward' || P.rewards !== '1') return;
         var norm = function(x){ return String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^!/, '').trim(); };
         var t = table(), title = norm(e.reward), found = null;

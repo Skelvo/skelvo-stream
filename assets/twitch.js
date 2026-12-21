@@ -182,6 +182,40 @@
      Avec un jeton obtenu sur la page connexion/ (« Se connecter avec Twitch »),
      l'overlay s'abonne directement aux événements de la chaîne, sans serveur.
      L'identifiant d'appli (Client-Id) est retrouvé à partir du jeton. */
+  /* Événements via le serveur Skelvo (follows, points de chaîne) avec une clé
+     d'overlay limitée. La clé passe dans l'en-tête du WebSocket, pas dans l'URL.
+     Reconnexion progressive (2 s → 5 min). Clé révoquée : arrêt définitif. */
+  T.API = window.SK_WS_TEST || 'wss://api.skelvo.fr/events'; // SK_WS_TEST : tests automatiques uniquement
+  T.skelvo = function(key, h){
+    h = h || {};
+    var ws = null, closed = false, retry = 0, timer = null, seen = {};
+    function status(st){ if (h.authStatus) h.authStatus(st); }
+    function open(){
+      if (closed || !/^sk1_[\w-]{32}$/.test(key || '')) return;
+      try { ws = new WebSocket(T.API, ['skelvo.v1', 'k.' + key]); } catch(e){ return later(); }
+      var sock = ws, alive = null;
+      sock.onopen = function(){ retry = 0; alive = setInterval(function(){ try { sock.send('ping'); } catch(e){} }, 50000); };
+      sock.onmessage = function(e){
+        if (e.data === 'pong') return;
+        var d; try { d = JSON.parse(e.data); } catch(err){ return; }
+        if (!d || typeof d !== 'object') return;
+        if (d.type === 'hello') return status('ok');
+        if (d.type === 'auth'){ closed = true; status('revoked'); try { sock.close(); } catch(err){} return; }
+        if ((d.type === 'follow' || d.type === 'reward') && d.id && !seen[d.id]){
+          seen[d.id] = 1;
+          h.event({ type: d.type, id: String(d.id), name: String(d.name || ''), login: String(d.login || ''), text: String(d.text || '').slice(0, 500),
+            reward: d.reward ? String(d.reward) : undefined, rewardId: d.rewardId ? String(d.rewardId) : undefined, cost: Number(d.cost) || undefined });
+        }
+      };
+      sock.onclose = function(){ clearInterval(alive); if (sock === ws && !closed) later(); };
+    }
+    function later(){ clearTimeout(timer); retry = Math.min(retry + 1, 8); timer = setTimeout(open, Math.min(300000, 1000 * Math.pow(2, retry))); }
+    open();
+    return { close: function(){ closed = true; clearTimeout(timer); if (ws) try { ws.close(); } catch(e){} } };
+  };
+
+  /* Ancien mode (liens créés avant le serveur, avec ?tk=) : gardé pour ne pas casser
+     les liens déjà dans OBS. Les nouveaux liens n'utilisent plus de jeton. */
   T.eventsub = function(token, h){
     h = h || {};
     token = String(token || '').replace(/^oauth:/, '').trim();

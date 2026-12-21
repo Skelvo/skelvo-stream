@@ -1,0 +1,30 @@
+# Serveur Skelvo Stream (Cloudflare Workers) — voir docs/SERVEUR.md
+name = "skelvo-stream-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+# Pas de journaux détaillés des requêtes (les URL ne contiennent de toute façon aucun secret)
+[observability]
+enabled = false
+
+[vars]
+TWITCH_CLIENT_ID = "A_REMPLIR"                 # identifiant de l'appli Twitch « confidentielle »
+API_ORIGIN = "https://api.skelvo.fr"
+SITE_ORIGINS = "https://skelvo.fr"
+RETURN_PATHS = "/skelvo-stream/connexion/,/stream-beta/connexion/"
+# Secrets (jamais dans ce fichier) : wrangler secret put TWITCH_CLIENT_SECRET / EVENTSUB_SECRET / ENC_KEY
+
+[[d1_databases]]
+binding = "DB"
+database_name = "skelvo-stream"
+database_id = "A_REMPLIR"
+
+[durable_objects]
+bindings = [ { name = "HUB", class_name = "ChannelHub" } ]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ChannelHub"]
+
+[triggers]
+crons = ["7 * * * *"]   # validation horaire des jetons Twitch

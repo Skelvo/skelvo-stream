@@ -147,7 +147,7 @@
       sourceKey = sk;
       if (source) source.close();
       (window.__extra || []).forEach(function(x){ if (x) x.close(); }); window.__extra = [];
-      if (sk !== 'demo'){ if (P.tk) window.__extra.push(SKT.eventsub(P.tk, { event: onEvent })); if (P.se) window.__extra.push(SKT.streamelements(P.se, { event: onEvent })); }
+      if (sk !== 'demo'){ if (P.k) window.__extra.push(SKT.skelvo(P.k, { event: onEvent })); else if (P.tk) window.__extra.push(SKT.eventsub(P.tk, { event: onEvent })); if (P.se) window.__extra.push(SKT.streamelements(P.se, { event: onEvent })); }
       var h = { status: function(s, ch){ SKO.tellParent(s, { channel: ch }); }, message: onMessage, event: onEvent };
       source = sk === 'demo' ? SKT.demo(h, { events: true, min: 1200, spread: 800 }) : SKT.connect(sk, h);
     }

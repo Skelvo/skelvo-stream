@@ -267,7 +267,7 @@ try{var k='sk-scroll:'+location.pathname,n=performance.getEntriesByType&&perform
   function onMessage(m){
     if (bots()[m.login]) return;
     // Récompense de points de chaîne avec un texte
-    if (m.rewardId && extraConn.length && SK.store.get('sk-twitch')) return;
+    if (m.rewardId && extraConn.length && voixKey) return;
     if (m.rewardId){
       if (learning){ learning = false; ed.set({ reward: m.rewardId }); document.getElementById('learn').textContent = 'Détecter'; SK.toast('Récompense enregistrée !'); }
       if (P.ev_reward !== '1' || (P.reward && P.reward !== m.rewardId)) return;
@@ -347,10 +347,11 @@ try{var k='sk-scroll:'+location.pathname,n=performance.getEntriesByType&&perform
       message: onMessage, event: onEvent
     });
     SKT.loadGlobalEmotes();
-    var tw = SK.store.get('sk-twitch'), se = SK.seKey();
-    if (tw && tw.token) extraConn.push(SKT.eventsub(tw.token, { event: onEvent }));
+    var se = SK.seKey();
+    if (voixKey) extraConn.push(SKT.skelvo(voixKey, { event: onEvent }));
     if (se) extraConn.push(SKT.streamelements(se, { event: onEvent }));
   });
+  var voixKey = ''; SK.overlayKey('voix').then(function(k){ voixKey = k; });
   chInput.value = SK.store.get('sk-voix-ch') || '';
   chInput.addEventListener('keydown', function(e){ if (e.key === 'Enter') goBtn.click(); });
 

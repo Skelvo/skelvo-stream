@@ -19,12 +19,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/app.css?v=16">
 <!--
-  Connexions (sans serveur) :
-  - Twitch : flux OAuth « implicite ». Twitch renvoie un jeton dans l'adresse
-    (#access_token=…) ; il est gardé dans ce navigateur et ajouté aux liens OBS
-    des outils qui en ont besoin (alertes, derniers, sons). Les overlays
-    s'abonnent ensuite eux-mêmes aux événements (EventSub WebSocket).
-  - StreamElements : le streamer colle son jeton JWT, utilisé de la même façon.
+  Connexions :
+  - Twitch : passe par le serveur Skelvo (worker/, api.skelvo.fr). Flux
+    « Authorization Code » ; le jeton reste chiffré côté serveur, jamais dans le
+    navigateur. Les liens OBS reçoivent une clé d'overlay limitée et révocable.
+  - StreamElements : le streamer colle sa clé JWT dans l'outil concerné ; elle
+    n'est jamais enregistrée, seulement ajoutée après le # du lien OBS.
 -->
 <style>
   .conn{ display: grid; gap: 18px; max-width: 760px; padding-bottom: 60px; }
@@ -39,6 +39,8 @@
   .state small{ display: block; color: var(--muted); }
   .twitch-btn{ background: #9146ff; }
   .unlocks{ margin: 10px 0 0; padding-left: 20px; color: #d9d3f0; display: grid; gap: 4px; }
+  .perms{ margin: 12px 0 4px; padding: 12px 14px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--line); }
+  .perms p{ margin: 4px 0; }
   .warn{ font-size: .9rem; color: #ffd59a; background: rgba(255,176,46,.08); border: 1px solid rgba(255,176,46,.3); border-radius: 12px; padding: 10px 12px; margin-top: 12px; }
 </style>
 </head>
@@ -60,15 +62,21 @@
   <div class="conn">
     <section class="panel box">
       <h2>🟣 Twitch</h2>
-      <p>Débloque :</p>
-      <ul class="unlocks">
-        <li><b>Alertes de follow</b> (alertes, voix, derniers et tops)</li>
-        <li><b>Toutes les récompenses de points de chaîne</b>, même sans message (alertes, voix, sons du tchat)</li>
-      </ul>
-      <div class="state" id="tw-state"><span class="dot" id="tw-dot"></span><div class="grow"><b id="tw-title">Non connecté</b><small id="tw-sub">Le tchat, les abonnements, les bits et les raids marchent déjà sans connexion.</small></div>
+      <p>Débloque les <b>alertes de follow</b> et <b>toutes les récompenses de points de chaîne</b>, même sans message (alertes, voix, derniers et tops, sons du tchat). Le tchat, les abonnements, les bits et les raids marchent déjà sans connexion.</p>
+      <div class="perms">
+        <p><b>Ce que Skelvo Stream pourra faire :</b></p>
+        <ul class="unlocks">
+          <li>voir qui suit ta chaîne (permission Twitch « moderator:read:followers ») ;</li>
+          <li>voir les récompenses de points de chaîne utilisées (« channel:read:redemptions »).</li>
+        </ul>
+        <p><b>Ce qu'il ne pourra jamais faire :</b> écrire dans ton tchat, bannir, changer ton titre, voir tes revenus ou tes messages privés.</p>
+      </div>
+      <div class="state" id="tw-state"><span class="dot" id="tw-dot"></span><div class="grow"><b id="tw-title">Non connecté</b><small id="tw-sub"></small></div>
         <button type="button" class="btn twitch-btn" id="tw-login">Se connecter avec Twitch</button>
         <button type="button" class="btn ghost small" id="tw-logout" hidden>Se déconnecter</button></div>
-      <div class="warn">Une fois connecté, <b>recopie les liens</b> de tes alertes, derniers et sons dans OBS : ils contiennent maintenant ta connexion. Ne montre jamais ces liens en live. Twitch fait expirer la connexion au bout de quelques semaines : reviens ici pour te reconnecter.</div>
+      <div class="state" id="tw-keys" hidden><div class="grow"><b>Liens OBS connectés</b><small>Chaque outil a sa propre clé, qui permet seulement de recevoir les follows et les points de chaîne. Si un lien a été montré en live, régénère-les : les anciens arrêtent de marcher tout de suite.</small></div>
+        <button type="button" class="btn ghost small" id="tw-rotate">Régénérer tous les liens</button></div>
+      <div class="warn">Ta connexion Twitch est gardée chiffrée sur le serveur de Skelvo Stream (Cloudflare), jamais dans ton navigateur ni dans tes liens OBS. « Se déconnecter » la supprime et la révoque chez Twitch. Tu peux aussi la retirer depuis Twitch : Paramètres → Connexions.</div>
     </section>
 
     <section class="panel box" id="se">
@@ -102,51 +110,32 @@
 (function(){
   'use strict';
   function $(id){ return document.getElementById(id); }
-  var CLIENT_ID = SK.TWITCH_CLIENT_ID;
-  var SCOPES = 'moderator:read:followers channel:read:redemptions';
-  var REDIRECT = new URL('./', location.href).href.split('#')[0].split('?')[0];
-
-  /* ---------- Retour de Twitch : #access_token=… ---------- */
-  var h = new URLSearchParams(location.hash.slice(1));
-  if (h.get('access_token')){
-    var expected = SK.store.get('sk-tw-state');
+  // Retour de Twitch (via le serveur) : ?auth=ok | cancel | state | scopes | error
+  var q = new URLSearchParams(location.search), res = q.get('auth');
+  if (res){
     history.replaceState(null, '', location.pathname);
-    if (h.get('state') === expected) checkToken(h.get('access_token'), true);
-    else SK.toast('Connexion refusée (demande inconnue). Réessaie.');
-  } else if (h.get('error')){ history.replaceState(null, '', location.pathname); SK.toast('Connexion annulée'); }
-
-  function checkToken(tk, fresh){
-    fetch('https://id.twitch.tv/oauth2/validate', { headers: { Authorization: 'OAuth ' + tk } }).then(function(r){ if (!r.ok) throw r.status; return r.json(); })
-      .then(function(v){
-        SK.store.set('sk-twitch', { token: tk, login: v.login, until: Date.now() + (v.expires_in || 0) * 1000 });
-        if (fresh) SK.toast('Connecté en tant que ' + v.login + ' ! Recopie tes liens dans OBS');
-        render();
-      }, function(){ SK.store.del('sk-twitch'); render(); if (fresh) SK.toast('Twitch a refusé la connexion'); });
+    SK.toast({ ok: 'Connecté ! Recopie tes liens dans OBS', cancel: 'Connexion annulée', state: 'Connexion expirée ou déjà utilisée : réessaie', scopes: 'Twitch n\'a pas donné les autorisations nécessaires', error: 'Twitch a refusé la connexion : réessaie' }[res] || 'Connexion annulée');
   }
-  function render(){
-    var t = SK.store.get('sk-twitch');
-    if (t && t.token){
-      $('tw-dot').className = 'dot ok'; $('tw-title').textContent = 'Connecté : ' + t.login;
-      $('tw-sub').textContent = t.until ? 'Valable jusqu\'au ' + new Date(t.until).toLocaleDateString(SK.lang === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long' }) + ' environ.' : '';
-      $('tw-login').textContent = 'Reconnecter'; $('tw-logout').hidden = false;
-    } else {
-      $('tw-dot').className = 'dot'; $('tw-title').textContent = 'Non connecté';
-      $('tw-sub').textContent = 'Le tchat, les abonnements, les bits et les raids marchent déjà sans connexion.';
-      $('tw-login').textContent = 'Se connecter avec Twitch'; $('tw-logout').hidden = true;
-    }
+  function render(me){
+    var on = me && me.connected;
+    $('tw-dot').className = 'dot' + (on ? ' ok' : me && me.status === 'revoked' ? ' bad' : '');
+    $('tw-title').textContent = on ? 'Connecté : ' + me.login : me && me.status === 'revoked' ? 'Autorisation retirée sur Twitch' : 'Non connecté';
+    $('tw-sub').textContent = me && me.offline ? 'Le serveur de connexion ne répond pas pour le moment. Le reste de Skelvo Stream marche normalement.' : on ? 'Connexion vérifiée toutes les heures auprès de Twitch.' : '';
+    $('tw-login').textContent = on ? 'Reconnecter' : 'Se connecter avec Twitch';
+    $('tw-login').disabled = !!(me && me.offline);
+    $('tw-logout').hidden = !on; $('tw-keys').hidden = !on;
   }
+  function refresh(){ SK.me(true).then(render); }
   $('tw-login').addEventListener('click', function(){
-    if (!CLIENT_ID){ SK.toast('La connexion Twitch arrive très bientôt'); return; }
-    var rb = new Uint8Array(24); crypto.getRandomValues(rb); var st = Array.from(rb, function(b){ return ('0' + b.toString(16)).slice(-2); }).join(''); SK.store.set('sk-tw-state', st);
-    location.href = 'https://id.twitch.tv/oauth2/authorize?' + new URLSearchParams({ client_id: CLIENT_ID, redirect_uri: REDIRECT, response_type: 'token', scope: SCOPES, state: st, force_verify: 'true' });
+    location.href = SK.API + '/auth/twitch/start?ret=' + encodeURIComponent(location.pathname);
   });
   $('tw-logout').addEventListener('click', function(){
-    var t = SK.store.get('sk-twitch');
-    if (t && CLIENT_ID) fetch('https://id.twitch.tv/oauth2/revoke', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'client_id=' + CLIENT_ID + '&token=' + t.token }).catch(function(){});
-    SK.store.del('sk-twitch'); render(); SK.toast('Déconnecté. Recopie tes liens dans OBS.');
+    SK.api('/logout', { method: 'POST' }).then(function(){ SK.toast('Déconnecté : connexion supprimée et révoquée chez Twitch'); refresh(); }, function(){ SK.toast('Le serveur ne répond pas : réessaie'); });
   });
-  var cur = SK.store.get('sk-twitch'); if (cur && cur.token && !h.get('access_token')) checkToken(cur.token, false);
-  render();
+  $('tw-rotate').addEventListener('click', function(){
+    SK.api('/keys', { method: 'DELETE' }).then(function(d){ if (d.ok) SK.toast('Anciens liens désactivés. Recopie tes liens dans OBS'); else SK.toast('Impossible pour le moment : réessaie'); }, function(){ SK.toast('Le serveur ne répond pas : réessaie'); });
+  });
+  render(null); refresh();
 })();
 </script>
 </body>
