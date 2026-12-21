@@ -195,6 +195,15 @@
     nav.appendChild(b);
   })();
 
+  /* ---------- Outils récemment utilisés (accueil) : rien de sensible, juste le nom du dossier ---------- */
+  (function(){
+    var seg = location.pathname.replace(/\/index\.html$/, '/').split('/').filter(Boolean);
+    var id = seg[seg.length - 1];
+    if (!id || /^(skelvo-stream|stream-beta)$/.test(id) || !/^[a-z-]{3,20}$/.test(id) || id === 'confidentialite') return;
+    var r = (SK.store.get('sk-recent') || []).filter(function(x){ return x !== id; }); r.unshift(id); SK.store.set('sk-recent', r.slice(0, 8));
+  })();
+  if (NS) document.addEventListener('DOMContentLoaded', function(){ var f = document.createElement('div'); f.className = 'beta-flag'; f.textContent = 'VERSION BÊTA'; f.setAttribute('data-noi18n', ''); document.body.appendChild(f); });
+
   /* ---------- Toast ---------- */
   var toastEl, toastTimer;
   SK.toast = function(msg){
@@ -644,7 +653,7 @@
   }
   // Toutes les pages du site : à chaque mise à jour, on force leur téléchargement
   // pour qu'aucune ne reste sur une ancienne copie (GitHub Pages les garde 10 min).
-  var PAGES = ['', 'kit/', 'debuter/', 'connexion/', 'cadre/', 'tchat/', 'alertes/', 'emotes/', 'ecrans/', 'musique/', 'sous-titres/', 'compteur/', 'sondage/',
+  var PAGES = ['', 'kit/', 'debuter/', 'connexion/', 'confidentialite/', 'cadre/', 'tchat/', 'alertes/', 'emotes/', 'ecrans/', 'musique/', 'sous-titres/', 'compteur/', 'sondage/',
     'minuteur/', 'objectif/', 'giveaway/', 'derniers/', 'jeux/', 'horloge/', 'voix/', 'images/', 'transitions/', 'epingle/', 'classement/', 'bingo/', 'sons/'];
   function refreshAll(){
     var jobs = PAGES.map(function(u){ return fetch(new URL(u, ROOT).href, { cache: 'reload' }).catch(function(){}); });

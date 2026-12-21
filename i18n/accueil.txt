@@ -1,0 +1,97 @@
+# Accueil v4 (bibliothèque, parcours, démo)
+Skelvo Stream — outils gratuits pour streamers ⇒ Skelvo Stream — free tools for streamers
+Un stream qui a de la gueule, <em>sans rien payer.</em> ⇒ A stream that looks the part, <em>without paying a thing.</em>
+Skelvo Stream regroupe près de 30 outils pour habiller ton live : overlays, alertes, tchat à l'écran, écrans d'attente, jeux du tchat… Tu règles en direct, tu copies le lien dans OBS, c'est prêt. ⇒ Skelvo Stream brings together almost 30 tools to style your stream: overlays, alerts, on-screen chat, stream screens, chat games… Adjust them live, copy the link into OBS, done.
+Créer mon kit ⇒ Build my kit
+Explorer les outils ⇒ Explore the tools
+Gratuit ⇒ Free
+Compatible OBS et Streamlabs ⇒ Works with OBS and Streamlabs
+Aucun filigrane ⇒ No watermark
+Sans compte ⇒ No account
+Personnalisable en direct ⇒ Customize it live
+Exemple de stream habillé avec Skelvo Stream : tchat à l'écran, alerte d'abonnement, cadre caméra et barre d'objectif sur un jeu. ⇒ Example stream styled with Skelvo Stream: on-screen chat, a sub alert, a camera frame and an uptime clock over a game.
+<i></i>Démo en direct ⇒ <i></i>Live demo
+Démo en direct ⇒ Live demo
+Une vraie scène : ce sont les overlays de Skelvo Stream qui tournent ci-dessus. ⇒ A real scene: those are Skelvo Stream overlays running above.
+Je débute ⇒ I'm new
+Ton premier live en 30 minutes ⇒ Your first stream in 30 minutes
+Le guide pas à pas : installer OBS, le régler, relier Twitch, ajouter ton jeu, ta caméra et ton micro, habiller ton stream et avoir un son propre. ⇒ The step-by-step guide: install OBS, set it up, connect Twitch, add your game, camera and mic, style your stream and get clean audio.
+<b>1</b>Installer OBS ⇒ <b>1</b>Install OBS
+<b>2</b>Les bons réglages ⇒ <b>2</b>The right settings
+<b>3</b>Relier Twitch ⇒ <b>3</b>Connect Twitch
+<b>4</b>Jeu, caméra, micro ⇒ <b>4</b>Game, camera, mic
+<b>5</b>Ton habillage ⇒ <b>5</b>Your overlays
+<b>6</b>Un son propre ⇒ <b>6</b>Clean audio
+<b>7</b>Lancer le live ⇒ <b>7</b>Go live
+Suivre le guide ⇒ Follow the guide
+Je personnalise mon stream ⇒ I'm customizing my stream
+Tout ton habillage, assorti ⇒ Your whole look, matching
+Choisis un pack, entre ta chaîne : le kit complet te donne toutes tes scènes OBS (début, live, pause, fin) avec des overlays qui vont ensemble. Ou ouvre directement l'outil qu'il te faut. ⇒ Pick a pack, enter your channel: the complete kit gives you all your OBS scenes (starting, live, break, ending) with overlays that match. Or jump straight to the tool you need.
+Voir les outils ⇒ See the tools
+12 packs assortis ⇒ 12 matching packs
+Un style, appliqué partout : écrans d'attente, overlays, cadre caméra et transitions. Survole pour voir la scène de live. ⇒ One style, applied everywhere: stream screens, overlays, camera frame and transitions. Hover to see the live scene.
+Choisir mon pack ⇒ Choose my pack
+Tous les outils ⇒ All tools
+Chaque outil se règle en direct et donne un lien à coller dans OBS ou Streamlabs. ⇒ Every tool is adjusted live and gives you a link to paste into OBS or Streamlabs.
+Rechercher un outil (alertes, sondage, cadre…) ⇒ Search for a tool (alerts, poll, frame…)
+Rechercher un outil ⇒ Search for a tool
+Catégories ⇒ Categories
+Navigation principale ⇒ Main navigation
+Skelvo Stream, accueil ⇒ Skelvo Stream, home
+Personnalise ⇒ Customize
+Tes réglages sont dans le lien. Pas de compte pour les outils qui n'en ont pas besoin. ⇒ Your settings are inside the link. No account for the tools that don't need one.
+Liens de bas de page ⇒ Footer links
+Confidentialité ⇒ Privacy
+Connexions ⇒ Connections
+Tout ⇒ All
+Favoris ⇒ Favorites
+Overlays et habillage ⇒ Overlays and look
+Alertes et notifications ⇒ Alerts and notifications
+Interaction avec le tchat ⇒ Chat interaction
+Animation et jeux ⇒ Animation and games
+Objectifs et compteurs ⇒ Goals and counters
+Outils de création ⇒ Creation tools
+Connexions et intégrations ⇒ Connections and integrations
+Ajouter aux favoris ⇒ Add to favorites
+Retirer des favoris ⇒ Remove from favorites
+Plus avec Twitch connecté ⇒ More with Twitch connected
+Sans connexion ⇒ No login needed
+Bientôt ⇒ Coming soon
+Récemment utilisés ⇒ Recently used
+Mes favoris ⇒ My favorites
+En préparation ⇒ In the works
+Pas encore de favoris : touche l'étoile d'un outil pour le garder ici. ⇒ No favorites yet: tap a tool's star to keep it here.
+Aucun outil ne correspond. Essaie un autre mot. ⇒ No tool matches. Try another word.
+Kit de stream complet ⇒ Complete stream kit
+Un pack, ta chaîne : toutes tes scènes OBS assorties en 2 minutes. ⇒ One pack, your channel: all your matching OBS scenes in 2 minutes.
+Contour animé pour ta webcam, à tes couleurs et à ton nom. ⇒ An animated outline for your webcam, in your colors and with your name.
+Ton tchat Twitch sur le stream, avec les emotes 7TV, BTTV et FFZ. ⇒ Your Twitch chat on stream, with 7TV, BTTV and FFZ emotes.
+Alertes ⇒ Alerts
+Abonnements, bits, raids, follows et points de chaîne, avec un son. ⇒ Subs, bits, raids, follows and channel points, with a sound.
+Début, pause et fin de live, avec compte à rebours et récap. ⇒ Starting, break and ending screens, with a countdown and recap.
+Titre, artiste et pochette de ce que tu écoutes. ⇒ Title, artist and cover art of what you're listening to.
+Ce que tu dis s'affiche à l'écran, traduit si tu veux. ⇒ What you say shows on screen, translated if you like.
+L'heure, la date ou depuis combien de temps tu es en live. ⇒ The time, the date or how long you've been live.
+Dernier abonné, dernier raid, tops du jour. ⇒ Latest sub, latest raid, today's top supporters.
+!pin pour une info importante, !so pour remercier un ami. ⇒ !pin for important info, !so to thank a friend.
+Abonnements, bits et récompenses lus à voix haute. ⇒ Subs, bits and rewards read out loud.
+Sondage ⇒ Poll
+Ton tchat vote en tapant 1, 2, 3… Résultats en direct. ⇒ Your chat votes by typing 1, 2, 3… Live results.
+!participer, puis une roue désigne le gagnant. ⇒ !join, then a wheel picks the winner.
+Klaxon, ba-dum-tss… déclenchés par commande ou points. ⇒ Air horn, ba-dum-tss… triggered by command or channel points.
+Les viewers les plus actifs du jour ou du mois. ⇒ The most active viewers of the day or month.
+Les emotes du tchat tombent et rebondissent à l'écran. ⇒ Chat emotes fall and bounce across the screen.
+Duels entre viewers et courses animées. ⇒ Viewer duels and animated races.
+Une grille que tes modos cochent depuis le tchat. ⇒ A grid your mods tick off from chat.
+Barre d'objectif ⇒ Goal bar
+Objectif d'abonnés ou de bits qui se remplit tout seul. ⇒ A sub or bits goal that fills up on its own.
+Chaque abonnement ou bit ajoute du temps. ⇒ Every sub or bit adds time.
+Compteur ⇒ Counter
+Morts, victoires… tes modos le pilotent depuis le tchat. ⇒ Deaths, wins… your mods control it from chat.
+Emotes, badges, panneaux, bannières, planning et « En live ». ⇒ Emotes, badges, panels, banners, schedule and “Live now”.
+Une transition animée assortie à ton pack. ⇒ An animated transition matching your pack.
+Relie Twitch et StreamElements pour les follows, points et dons. ⇒ Connect Twitch and StreamElements for follows, points and donations.
+Une petite appli : ton tchat toujours visible pendant que tu joues. ⇒ A small app: your chat always visible while you play.
+Ton tchat YouTube et Kick à l'écran, en plus de Twitch. ⇒ Your YouTube and Kick chat on screen, alongside Twitch.
+Tchat sur un seul écran ⇒ Single-monitor chat
+Horloge et durée du live ⇒ Clock and stream uptime

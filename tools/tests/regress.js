@@ -6,7 +6,7 @@
 const { chromium, devices } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '../..');
-const PAGES = ['', 'kit/', 'debuter/', 'connexion/', 'cadre/', 'tchat/', 'alertes/', 'emotes/', 'ecrans/', 'musique/', 'sous-titres/', 'compteur/', 'sondage/',
+const PAGES = ['', 'kit/', 'debuter/', 'connexion/', 'confidentialite/', 'cadre/', 'tchat/', 'alertes/', 'emotes/', 'ecrans/', 'musique/', 'sous-titres/', 'compteur/', 'sondage/',
   'minuteur/', 'objectif/', 'giveaway/', 'derniers/', 'jeux/', 'horloge/', 'voix/', 'images/', 'transitions/', 'epingle/', 'classement/', 'bingo/', 'sons/'];
 const OVERLAYS = ['cadre', 'tchat', 'alertes', 'emotes', 'ecrans', 'musique', 'compteur', 'sondage', 'minuteur', 'objectif', 'giveaway', 'derniers', 'jeux', 'horloge', 'epingle', 'classement', 'bingo', 'sons', 'sous-titres'];
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.txt': 'text/plain', '.webmanifest': 'application/manifest+json' };

@@ -7,7 +7,7 @@ try{var k='sk-scroll:'+location.pathname,n=performance.getEntriesByType&&perform
 <style>.sk-restoring body{visibility:hidden}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Skelvo Stream — outils gratuits pour streamers</title>
-<meta name="description" content="Cadres caméra animés, tchat Twitch à l'écran et bien plus : des outils gratuits pour OBS et Streamlabs. Sans compte, sans filigrane." />
+<meta name="description" content="Overlays, alertes, tchat à l'écran, écrans d'attente et kit de scènes complet pour OBS et Streamlabs. Gratuit, sans filigrane, personnalisable en direct." />
 <link rel="canonical" href="https://skelvo.fr/skelvo-stream/">
 <meta name="theme-color" content="#0c0b14">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -19,360 +19,210 @@ try{var k='sk-scroll:'+location.pathname,n=performance.getEntriesByType&&perform
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Skelvo Stream">
+<meta property="og:url" content="https://skelvo.fr/skelvo-stream/">
 <meta property="og:title" content="Skelvo Stream — outils gratuits pour streamers">
-<meta property="og:description" content="Cadres caméra animés, tchat Twitch à l'écran et bien plus. Gratuit, sans compte, sans filigrane.">
+<meta property="og:description" content="Overlays, alertes, tchat, écrans d'attente et kit de scènes complet pour OBS. Gratuit, sans filigrane.">
+<meta property="og:image" content="https://skelvo.fr/skelvo-stream/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/app.css?v=16">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css?v=17">
 <style>
-  .hero{ position: relative; overflow: hidden; padding: 84px 0 70px; }
-  .hero::before{
-    content: ""; position: absolute; inset: -20% -10% auto; height: 120%;
-    background:
-      radial-gradient(40% 50% at 20% 30%, rgba(155,92,255,.35), transparent 70%),
-      radial-gradient(35% 45% at 80% 20%, rgba(75,225,195,.22), transparent 70%),
-      radial-gradient(30% 40% at 60% 80%, rgba(255,92,138,.18), transparent 70%);
-    pointer-events: none;
-  }
-  .hero .wrap{ position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
-  @media (max-width: 900px){ .hero .wrap{ grid-template-columns: 1fr; } .hero{ padding-top: 48px; } }
-  .kicker{ display: inline-flex; gap: 8px; align-items: center; font: 600 .82rem 'Space Grotesk', sans-serif; text-transform: uppercase; letter-spacing: .1em; color: var(--accent-2); background: rgba(75,225,195,.1); border: 1px solid rgba(75,225,195,.25); border-radius: 999px; padding: 6px 12px; }
-  .hero h1{ font-size: clamp(2.3rem, 5.6vw, 4.2rem); line-height: 1.02; margin: 18px 0 0; font-weight: 700; }
-  /* « gratuitement » : dégradé qui défile en boucle (début et fin de même couleur = pas de saut) */
-  .hero h1 em{ font-style: normal; background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--hot), var(--accent)); background-size: 200% 100%;
-    -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 5s linear infinite; display: inline-block; }
-  @keyframes shimmer{ from{ background-position: 0% 50%; } to{ background-position: 200% 50%; } }
-  @media (prefers-reduced-motion: reduce){ .hero h1 em{ animation: none; } }
-  .hero p.lead{ color: var(--muted); font-size: 1.12rem; max-width: 50ch; margin: 18px 0 28px; }
+  /* ---------- Héros ---------- */
+  .hero{ position: relative; padding: 64px 0 56px; }
+  .hero::before{ content: ""; position: absolute; inset: -120px 0 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(50% 60% at 78% 20%, rgba(155,92,255,.16), transparent 70%), radial-gradient(40% 50% at 10% 0%, rgba(75,225,195,.08), transparent 70%); }
+  .hero .wrap{ display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 48px; align-items: center; }
+  @media (max-width: 960px){ .hero .wrap{ grid-template-columns: minmax(0, 1fr); gap: 32px; } .hero{ padding-top: 36px; } }
+  .hero h1{ font-size: clamp(2.2rem, 4.6vw, 3.6rem); line-height: 1.04; font-weight: 700; margin-top: 16px; }
+  .hero h1 em{ font-style: normal; color: var(--accent-2); }
+  .hero .lead{ color: var(--muted); font-size: 1.1rem; max-width: 48ch; margin: 18px 0 26px; }
   .hero .cta{ display: flex; gap: 12px; flex-wrap: wrap; }
-  .perks{ display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 26px; color: #d9d3f0; font-size: .92rem; list-style: none; padding: 0; }
-  .perks li::before{ content: "✓"; color: var(--accent-2); font-weight: 700; margin-right: 6px; }
+  .perks{ list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); font-size: .92rem; }
+  .perks li{ display: inline-flex; align-items: center; gap: 7px; }
+  .perks .ic{ width: 16px; height: 16px; color: var(--accent-2); }
 
-  /* Démo vivante : le vrai overlay du cadre, en petit */
-  .hero-demo{ position: relative; aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden; background: #08070d; border: 1px solid var(--line); box-shadow: 0 30px 80px -30px rgba(155,92,255,.5); }
-  .hero-demo .fake-game{ position: absolute; inset: 0; }
-  /* La démo est dessinée à taille fixe (1280 × 800) puis réduite : mêmes proportions sur téléphone et sur ordinateur */
-  .hero-demo .scene{ position: absolute; left: 0; top: 0; width: 1280px; height: 800px; transform-origin: 0 0; }
-  .hero-demo .cam{ position: absolute; right: 56px; bottom: 64px; width: 560px; height: 315px; }
-  .hero-demo .cam .pic{ position: absolute; inset: 30px; border-radius: 20px; /* = marge du cadre (lueur 16 × 1,6) + moitié de son épaisseur (8) : le visage tombe pile dans le cadre */ background: radial-gradient(80% 90% at 50% 20%, #3a3556, #15131f); overflow: hidden; }
-  .hero-demo .cam .pic svg{ position: absolute; left: 50%; bottom: 0; width: 46%; transform: translateX(-50%); }
-  .hero-demo .cam iframe, .hero-demo .chat iframe{ position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .hero-demo .chat{ position: absolute; left: 32px; top: 28px; bottom: 28px; width: 500px; }
+  /* Démo : vraie scène 1280 × 800 réduite, avec de vrais overlays Skelvo */
+  .demo{ position: relative; aspect-ratio: 16 / 10; border-radius: var(--r-lg); overflow: hidden; background: #1b1640 url(assets/demo-game.svg) center / cover; border: 1px solid var(--line-2); box-shadow: var(--shadow-lg); }
+  .demo .scene{ position: absolute; left: 0; top: 0; width: 1280px; height: 800px; transform-origin: 0 0; }
+  .demo iframe{ position: absolute; border: 0; background: transparent; }
+  .demo .cam-ph{ position: absolute; left: 734px; top: 474px; width: 498px; height: 260px; border-radius: 20px; background: radial-gradient(80% 90% at 50% 20%, #3a3556, #15131f); overflow: hidden; }
+  .demo .cam-ph svg{ position: absolute; left: 50%; bottom: 0; width: 42%; transform: translateX(-50%); }
+  .demo .live{ position: absolute; left: 14px; top: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; font: 600 .72rem 'Space Grotesk', sans-serif; letter-spacing: .08em; text-transform: uppercase; padding: 5px 9px; border-radius: 8px; background: rgba(12,11,20,.72); color: var(--text); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .demo .live i{ width: 7px; height: 7px; border-radius: 50%; background: #ff4d6d; }
+  .demo-cap{ margin-top: 10px; color: var(--muted); font-size: .85rem; text-align: center; }
 
-  .tools{ padding: 30px 0 70px; }
-  /* « Débuter le stream » : le bloc le plus mis en avant de l'accueil */
-  .btn-start{ background: linear-gradient(135deg, #ff5fa2, #9b5cff 55%, #4be1c3); box-shadow: 0 10px 30px -10px rgba(155,92,255,.8); }
-  .btn-start:hover{ filter: brightness(1.08); }
-  .btn.big{ font-size: 1.08rem; padding: 15px 24px; }
-  .start-hero{ padding: 0 0 22px; }
-  .start-card{ position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: 30px; align-items: center; padding: 34px; border-radius: 24px;
-    background: radial-gradient(70% 120% at 0% 0%, rgba(255,95,162,.20), transparent 60%), radial-gradient(70% 120% at 100% 100%, rgba(75,225,195,.18), transparent 60%), var(--panel); }
-  .start-card::before{ content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none;
-    background: linear-gradient(135deg, #ff5fa2, #9b5cff, #4be1c3); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
-  .start-card h2{ font-size: clamp(1.8rem, 4vw, 2.7rem); margin: 10px 0 10px; line-height: 1.05; }
-  .start-card p{ color: #d9d3f0; margin: 0 0 22px; max-width: 56ch; }
-  .start-steps{ list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  .start-steps a{ display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 12px; text-decoration: none; color: var(--text); background: rgba(255,255,255,.04); border: 1px solid var(--line); font-weight: 600; transition: background .2s, transform .2s; }
-  .start-steps a:hover{ background: rgba(255,255,255,.08); transform: translateX(3px); }
-  .start-steps b{ flex: none; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: linear-gradient(135deg, #9b5cff, #4be1c3); color: #fff; font-size: .9rem; }
-  @media (max-width: 800px){ .start-card{ grid-template-columns: 1fr; padding: 22px; gap: 20px; } .start-card .btn.big{ width: 100%; text-align: center; box-sizing: border-box; } }
-  .kit-hero{ padding: 10px 0 20px; }
-  .kit-card{ display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: center; text-decoration: none; padding: 28px; border-radius: 22px; border: 1px solid rgba(155,92,255,.35);
-    background: radial-gradient(80% 120% at 0% 0%, rgba(155,92,255,.22), transparent 60%), radial-gradient(60% 100% at 100% 100%, rgba(75,225,195,.14), transparent 60%), var(--panel); transition: transform .2s, border-color .2s; }
-  .kit-card:hover{ transform: translateY(-3px); border-color: var(--accent); }
-  .kit-card h2{ font-size: clamp(1.5rem, 3vw, 2.1rem); margin: 10px 0 8px; }
-  .kit-card p{ color: var(--muted); margin: 0 0 18px; }
-  .kit-packs{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .kit-packs span{ aspect-ratio: 16 / 10; border-radius: 10px; background: center/cover; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
-  @media (max-width: 800px){ .kit-card{ grid-template-columns: 1fr; padding: 20px; } }
-  .group-head{ margin: 34px 0 16px; }
-  .group-head:first-child{ margin-top: 0; }
-  .group-head h2{ font-size: clamp(1.5rem, 2.8vw, 2rem); }
-  .group-head p{ margin: 4px 0 0; color: var(--muted); }
-  .grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-  .card{ background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; text-decoration: none; display: flex; flex-direction: column; gap: 10px; transition: transform .2s, border-color .2s; }
-  a.card:hover{ transform: translateY(-3px); border-color: var(--accent); }
-  .card .ico{ width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 1.4rem; background: var(--panel-2); }
-  .card h3{ font-size: 1.15rem; }
-  .card p{ margin: 0; color: var(--muted); font-size: .94rem; }
-  .card .go{ margin-top: auto; padding-top: 8px; color: var(--accent-2); font: 600 .92rem 'Space Grotesk', sans-serif; }
-  .card.soon{ opacity: .62; }
-  .card.soon .go{ color: var(--muted); }
-  .tag{ align-self: flex-start; font: 600 .72rem 'Space Grotesk', sans-serif; text-transform: uppercase; letter-spacing: .08em; padding: 3px 8px; border-radius: 6px; background: rgba(155,92,255,.15); color: #c9adff; }
+  /* ---------- Deux parcours ---------- */
+  .paths{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 860px){ .paths{ grid-template-columns: minmax(0, 1fr); } }
+  .path{ position: relative; display: flex; flex-direction: column; gap: 12px; padding: 26px; border-radius: var(--r-lg); background: var(--panel); border: 1px solid var(--line); }
+  .path.beginner{ border-color: rgba(75,225,195,.35); background: linear-gradient(160deg, rgba(75,225,195,.08), transparent 45%), var(--panel); }
+  .path h2{ font-size: 1.5rem; }
+  .path p{ margin: 0; color: var(--muted); }
+  .steps-mini{ list-style: none; margin: 4px 0 6px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .steps-mini a{ display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; font-size: .85rem; text-decoration: none; background: var(--bg-2); border: 1px solid var(--line); color: var(--text); }
+  .steps-mini a:hover{ border-color: var(--line-2); }
+  .steps-mini b{ font-family: 'Space Grotesk', sans-serif; color: var(--accent-2); }
+  .path .actions{ margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; padding-top: 6px; }
 
-  .how{ padding: 10px 0 80px; }
-  .how h2{ font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 22px; }
-  .how-grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  @media (max-width: 800px){ .how-grid{ grid-template-columns: 1fr; } }
-  .how-step{ background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-  .how-step b{ display: block; font: 700 2rem 'Space Grotesk', sans-serif; background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .how-step h3{ font-size: 1.05rem; margin: 6px 0; }
-  .how-step p{ margin: 0; color: var(--muted); font-size: .94rem; }
+  /* ---------- Packs ---------- */
+  .packs-row{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 960px){ .packs-row{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .pk{ position: relative; display: block; border-radius: var(--r-md); overflow: hidden; text-decoration: none; border: 1px solid var(--line); background: var(--bg-2); }
+  .pk img{ width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: opacity .3s; }
+  .pk .alt{ height: 100%; }
+  .pk .alt{ position: absolute; inset: 0; opacity: 0; }
+  .pk:hover .alt, .pk:focus-visible .alt{ opacity: 1; }
+  .pk span{ position: absolute; left: 10px; bottom: 10px; font: 600 .85rem 'Space Grotesk', sans-serif; padding: 4px 9px; border-radius: 8px; background: rgba(12,11,20,.78); }
+
+  /* ---------- Bibliothèque ---------- */
+  .lib-head{ display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 20px; margin-bottom: 18px; }
+  .lib-tools{ position: sticky; top: calc(var(--topbar-h, 64px)); z-index: 5; display: grid; gap: 10px; padding: 12px 0; background: linear-gradient(var(--bg) 80%, rgba(12,11,20,0)); }
+  .cats{ display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .cats::-webkit-scrollbar{ display: none; }
+  .tools-grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+  @media (max-width: 560px){ .tools-grid{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; } }
+  .tool{ position: relative; display: flex; flex-direction: column; border-radius: var(--r-md); background: var(--panel); border: 1px solid var(--line); overflow: hidden; transition: border-color .2s, transform .2s; }
+  .tool:hover{ border-color: var(--line-2); transform: translateY(-2px); }
+  .tool > a{ display: flex; flex-direction: column; flex: 1; text-decoration: none; color: inherit; border-radius: inherit; }
+  .tool .th{ position: relative; aspect-ratio: 16 / 10; background: var(--bg-2); overflow: hidden; }
+  .tool .th img{ width: 100%; height: 100%; object-fit: cover; aspect-ratio: auto; }
+  .tool .th.ill{ display: grid; place-items: center; background: radial-gradient(70% 90% at 50% 0%, rgba(155,92,255,.22), transparent 70%), var(--bg-2); }
+  .tool .th.ill .ic{ width: 44px; height: 44px; color: var(--accent); }
+  .tool .body{ display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 14px; flex: 1; }
+  .tool h3{ display: flex; align-items: center; gap: 8px; font-size: 1rem; }
+  .tool h3 .ic{ width: 18px; height: 18px; color: var(--accent); flex: none; }
+  .tool p{ margin: 0; font-size: .88rem; color: var(--muted); line-height: 1.45; }
+  .tool .badges{ display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+  .tool.soon{ opacity: .7; }
+  .tool .fav{ position: absolute; top: 8px; right: 8px; z-index: 2; }
+  @media (max-width: 560px){ .tool p{ display: none; } .tool .body{ padding: 10px 11px 12px; } .tool h3{ font-size: .9rem; } }
+  .group{ margin-top: 34px; }
+  .group:first-child{ margin-top: 0; }
+  .group-title{ display: flex; align-items: center; gap: 10px; font-size: 1.15rem; margin-bottom: 12px; }
+  .group-title .ic{ width: 20px; height: 20px; color: var(--accent-2); }
+  .empty-lib{ padding: 40px 0; text-align: center; color: var(--muted); }
+
+  /* ---------- Comment ça marche ---------- */
+  .how-grid{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 800px){ .how-grid{ grid-template-columns: minmax(0, 1fr); } }
+  .how-step{ display: flex; gap: 14px; align-items: flex-start; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: 18px; }
+  .how-step .num{ flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font: 700 1rem 'Space Grotesk', sans-serif; background: rgba(155,92,255,.16); color: #cdb4ff; }
+  .how-step h3{ font-size: 1rem; margin-bottom: 4px; }
+  .how-step p{ margin: 0; color: var(--muted); font-size: .92rem; }
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="./"><span class="brand-mark"></span>Skelvo Stream <small data-i18n="brand.sub">outils gratuits pour streamers</small></a>
-    <nav class="topnav">
+    <a class="brand" href="./" aria-label="Skelvo Stream, accueil"><span class="brand-mark" aria-hidden="true"></span>Skelvo Stream</a>
+    <nav class="topnav" aria-label="Navigation principale">
+      <a href="#outils" class="hide-sm">Outils</a>
       <a href="debuter/" class="hide-sm">Débuter</a>
-      <a href="kit/">Kit<span class="hide-sm"> complet</span></a>
-      <a href="connexion/" class="nav-conn">🔌 Connexion</a>
-      <a href="#outils" class="hide-sm" data-i18n="nav.tools">Outils</a>
+      <a href="kit/">Kit</a>
+      <a href="connexion/" aria-label="Connexion"><svg class="ic" aria-hidden="true"><use href="#i-plug"/></svg><span class="hide-xs">Connexion</span></a>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="contenu">
   <section class="hero">
     <div class="wrap">
       <div>
-        <span class="kicker" data-i18n="home.kicker">Pour OBS et Streamlabs</span>
-        <h1><span data-i18n="home.h1a">Tout pour ton stream,</span> <em data-i18n="home.h1b">gratuitement.</em></h1>
-        <p class="lead" data-i18n="home.lead">Contour caméra, tchat, alertes, tirage au sort, jeux du tchat, subathon, sous-titres… Près de 30 outils assortis, ou un kit complet prêt à importer dans OBS.</p>
+        <span class="kicker">Pour OBS et Streamlabs</span>
+        <h1>Un stream qui a de la gueule, <em>sans rien payer.</em></h1>
+        <p class="lead">Skelvo Stream regroupe près de 30 outils pour habiller ton live : overlays, alertes, tchat à l'écran, écrans d'attente, jeux du tchat… Tu règles en direct, tu copies le lien dans OBS, c'est prêt.</p>
         <div class="cta">
-          <a class="btn btn-start" href="debuter/">🚀 Débuter le stream</a>
-          <a class="btn ghost" href="kit/" data-i18n="home.cta1">Créer mon kit complet</a>
+          <a class="btn btn-lg" href="kit/"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>Créer mon kit</a>
+          <a class="btn btn-lg ghost" href="#outils">Explorer les outils</a>
         </div>
         <ul class="perks">
-          <li data-i18n="perk.free">100 % gratuit</li>
-          <li data-i18n="perk.account">Aucun compte</li>
-          <li data-i18n="perk.watermark">Aucun filigrane</li>
-          <li data-i18n="perk.install">Rien à installer</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Gratuit</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Compatible OBS et Streamlabs</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Aucun filigrane</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Sans compte</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Personnalisable en direct</li>
         </ul>
       </div>
-      <div class="hero-demo" aria-hidden="true">
-        <div class="fake-game"></div>
-        <div class="scene" id="scene">
-          <div class="chat"><iframe src="tchat/overlay.html?demo=1&fs=24&max=8&theme=bubble&events=1" tabindex="-1" title=""></iframe></div>
-          <div class="cam">
-            <div class="pic"><svg viewBox="0 0 100 80"><circle cx="50" cy="30" r="17" fill="#6d6690"/><path d="M14 80c2-20 17-31 36-31s34 11 36 31z" fill="#6d6690"/></svg></div>
-            <iframe src="cadre/overlay.html?style=gradient&w=8&r=24&glow=16&speed=4&label=Skelvo&ls=22&lpos=bc" tabindex="-1" title=""></iframe>
+      <div>
+        <div class="demo" id="demo" role="img" aria-label="Exemple de stream habillé avec Skelvo Stream : tchat à l'écran, alerte d'abonnement, cadre caméra et barre d'objectif sur un jeu.">
+          <span class="live"><i></i>Démo en direct</span>
+          <div class="scene" id="scene">
+            <div class="cam-ph"><svg viewBox="0 0 100 80" aria-hidden="true"><circle cx="50" cy="30" r="17" fill="#6d6690"/><path d="M14 80c2-20 17-31 36-31s34 11 36 31z" fill="#6d6690"/></svg></div>
+            <iframe data-src="cadre/overlay.html?style=gradient&w=8&r=22&glow=14&speed=4&label=Skelvo&ls=22&lpos=bc" style="left:706px;top:446px;width:554px;height:316px" tabindex="-1" title="" aria-hidden="true"></iframe>
+            <iframe data-src="tchat/overlay.html?demo=1&fs=22&max=7&theme=bubble&events=1" style="left:20px;top:90px;width:440px;height:690px" tabindex="-1" title="" aria-hidden="true"></iframe>
+            <iframe data-src="alertes/overlay.html?demo=1&fs=40" style="left:380px;top:40px;width:820px;height:400px" tabindex="-1" title="" aria-hidden="true"></iframe>
+            <iframe data-src="horloge/overlay.html?demo=1&fs=30&show_time=0" style="left:960px;top:16px;width:300px;height:110px" tabindex="-1" title="" aria-hidden="true"></iframe>
           </div>
         </div>
+        <p class="demo-cap">Une vraie scène : ce sont les overlays de Skelvo Stream qui tournent ci-dessus.</p>
       </div>
     </div>
   </section>
 
-  <section class="start-hero">
+  <section class="section">
     <div class="wrap">
-      <div class="start-card">
-        <div class="start-txt">
-          <span class="kicker">Nouveau sur Twitch ? Commence ici</span>
+      <div class="paths">
+        <div class="path beginner">
+          <span class="kicker">Je débute</span>
           <h2>Ton premier live en 30 minutes</h2>
-          <p>Le guide pas à pas pour passer de zéro à ton premier live : installer OBS, le régler, relier Twitch, ajouter ton jeu, ta caméra et ton micro, habiller ton stream, avoir un son propre. Sans rien payer.</p>
-          <a class="btn btn-start big" href="debuter/">Suivre le guide pas à pas →</a>
+          <p>Le guide pas à pas : installer OBS, le régler, relier Twitch, ajouter ton jeu, ta caméra et ton micro, habiller ton stream et avoir un son propre.</p>
+          <ol class="steps-mini">
+            <li><a href="debuter/#obs"><b>1</b>Installer OBS</a></li>
+            <li><a href="debuter/#reglages"><b>2</b>Les bons réglages</a></li>
+            <li><a href="debuter/#twitch"><b>3</b>Relier Twitch</a></li>
+            <li><a href="debuter/#sources"><b>4</b>Jeu, caméra, micro</a></li>
+            <li><a href="debuter/#kit"><b>5</b>Ton habillage</a></li>
+            <li><a href="debuter/#son"><b>6</b>Un son propre</a></li>
+            <li><a href="debuter/#live"><b>7</b>Lancer le live</a></li>
+          </ol>
+          <div class="actions"><a class="btn" href="debuter/"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>Suivre le guide</a></div>
         </div>
-        <ol class="start-steps">
-          <li><a href="debuter/#obs"><b>1</b> Installer OBS</a></li>
-          <li><a href="debuter/#reglages"><b>2</b> Les bons réglages</a></li>
-          <li><a href="debuter/#twitch"><b>3</b> Relier Twitch</a></li>
-          <li><a href="debuter/#sources"><b>4</b> Jeu, caméra, micro</a></li>
-          <li><a href="debuter/#kit"><b>5</b> Ton habillage</a></li>
-          <li><a href="debuter/#son"><b>6</b> Un son propre</a></li>
-          <li><a href="debuter/#live"><b>7</b> Lancer le live</a></li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="kit-hero">
-    <div class="wrap">
-      <a class="kit-card" href="kit/">
-        <div class="kit-txt">
-          <span class="kicker">Nouveau</span>
-          <h2>Ton stream complet en 2 minutes</h2>
-          <p>Choisis un pack, entre ta chaîne : tu récupères tous tes overlays assortis et un fichier de scènes à importer dans OBS. Début, Live, Pause, Fin : tout est monté.</p>
-          <span class="btn">Créer mon kit →</span>
-        </div>
-        <div class="kit-packs" id="kit-packs"></div>
-      </a>
-    </div>
-  </section>
-
-  <section class="tools" id="outils">
-    <div class="wrap">
-      <div class="group-head"><h2>Sur ton stream</h2><p>Des overlays à coller dans OBS ou Streamlabs.</p></div>
-      <div class="grid">
-        <a class="card" href="cadre/">
-          <span class="ico">🎥</span>
-          <h3>Cadre caméra animé</h3>
-          <p>Néon, dégradé tournant, arc-en-ciel, pointillés… Tes couleurs, ton pseudo, ta forme. Masque PNG fourni.</p>
-          <span class="go">Ouvrir →</span>
-        </a>
-        <a class="card" href="tchat/">
-          <span class="ico">💬</span>
-          <h3>Tchat à l'écran</h3>
-          <p>4 thèmes, emotes 7TV / BTTV / FFZ, badges, abonnements et raids, bots masqués.</p>
-          <span class="go">Ouvrir →</span>
-        </a>
-        <a class="card" href="alertes/">
-          <span class="ico">🔔</span>
-          <h3>Alertes</h3>
-          <p>Abonnements, subs offerts, bits et raids, avec sons et confettis. Sans connecter ta chaîne.</p>
-          <span class="go">Ouvrir →</span>
-        </a>
-        <a class="card" href="emotes/">
-          <span class="ico">🌧️</span>
-          <h3>Pluie d'emotes</h3>
-          <p>Les emotes du tchat tombent, rebondissent ou explosent sur ton stream. Explosion sur les raids.</p>
-          <span class="go">Ouvrir →</span>
-        </a>
-        <a class="card" href="ecrans/">
-          <span class="ico">⏳</span>
-          <h3>Écrans d'attente</h3>
-          <p>« Ça commence bientôt », « Pause », « Fin » : fonds animés, compte à rebours, réseaux, tchat intégré.</p>
-          <span class="go">Ouvrir →</span>
-        </a>
-        <a class="card" href="musique/">
-          <span class="ico">🎵</span>
-          <h3>Musique en cours</h3>
-          <p>Titre, artiste et pochette de ce que tu écoutes : Spotify, Deezer, YouTube Music, Apple Music.</p>
-          <span class="go">Ouvrir →</span>
-        </a>
-        <a class="card" href="sous-titres/">
-          <span class="ico">🔤</span>
-          <h3>Sous-titres en direct</h3>
-          <p>Ce que tu dis s'affiche en sous-titres, et peut être traduit en direct dans une autre langue.</p>
-          <span class="go">Ouvrir →</span>
-        </a>
-        <a class="card" href="derniers/">
-          <span class="ico">🏅</span>
-          <h3>Derniers et tops</h3>
-          <p>Dernier abonné, dernier raid, derniers bits et les tops du jour, en rotation ou en liste.</p>
-          <span class="go">Ouvrir →</span>
-        </a>
-        <a class="card" href="horloge/">
-          <span class="ico">🕒</span>
-          <h3>Horloge et durée du live</h3>
-          <p>L'heure, la date, depuis combien de temps tu es en live, ou un compte à rebours.</p>
-          <span class="go">Ouvrir →</span>
-        </a>
-        <a class="card" href="epingle/">
-          <span class="ico">📌</span>
-          <h3>Message épinglé et shoutout</h3>
-          <p>!pin pour afficher une info importante, !so @pseudo pour remercier un ami ou un raid.</p>
-          <span class="go">Ouvrir →</span>
-        </a>
-        <a class="card" href="classement/">
-          <span class="ico">💬</span>
-          <h3>Top tchatteurs</h3>
-          <p>Le classement des viewers les plus actifs du jour ou du mois, avec le premier arrivé.</p>
-          <span class="go">Ouvrir →</span>
-        </a>
-      </div>
-      <div class="group-head"><h2>Avec ton tchat</h2><p>Tes viewers et tes modos pilotent ces outils depuis le tchat.</p></div>
-      <div class="grid">
-        <a class="card" href="compteur/">
-          <span class="ico">💀</span>
-          <h3>Compteurs</h3>
-          <p>Morts, victoires, rage-quits… Tes modos tapent !mort+ et le compteur bouge. Mémorisé entre les lives.</p>
-          <span class="go">Ouvrir →</span>
-        </a>
-        <a class="card" href="sondage/">
-          <span class="ico">📊</span>
-          <h3>Sondages</h3>
-          <p>Une commande pour lancer, ton tchat vote en tapant 1, 2, 3… Résultats animés en direct.</p>
-          <span class="go">Ouvrir →</span>
-        </a>
-        <a class="card" href="minuteur/">
-          <span class="ico">⏱️</span>
-          <h3>Minuteur de subathon</h3>
-          <p>Chaque abonnement, sub offert ou bit ajoute du temps tout seul. Pause et ajouts par les modos.</p>
-          <span class="go">Ouvrir →</span>
-        </a>
-        <a class="card" href="objectif/">
-          <span class="ico">🎯</span>
-          <h3>Barres d'objectif</h3>
-          <p>Objectif d'abonnés, de bits ou manuel, qui se remplit tout seul. Confettis quand c'est atteint.</p>
-          <span class="go">Ouvrir →</span>
-        </a>
-        <a class="card" href="giveaway/">
-          <span class="ico">🎁</span>
-          <h3>Tirage au sort</h3>
-          <p>Tes viewers tapent !participer, une roue ou une machine à sous désigne le gagnant en direct.</p>
-          <span class="go">Ouvrir →</span>
-        </a>
-        <a class="card" href="jeux/">
-          <span class="ico">⚔️</span>
-          <h3>Jeux du tchat</h3>
-          <p>Duels entre viewers et courses animées, lancés depuis le tchat.</p>
-          <span class="go">Ouvrir →</span>
-        </a>
-        <a class="card" href="sons/">
-          <span class="ico">🔊</span>
-          <h3>Sons du tchat</h3>
-          <p>Tes viewers déclenchent des sons avec une commande ou tes points de chaîne : klaxon, ba-dum-tss, trombone triste…</p>
-          <span class="go">Ouvrir →</span>
-        </a>
-        <a class="card" href="bingo/">
-          <span class="ico">🎱</span>
-          <h3>Bingo du stream</h3>
-          <p>Une grille de situations que tes modos cochent depuis le tchat. BINGO et confettis à chaque ligne !</p>
-          <span class="go">Ouvrir →</span>
-        </a>
-      </div>
-      <div class="group-head"><h2>Pour toi</h2><p>Des outils pour le streamer, hors de l'écran du live.</p></div>
-      <div class="grid">
-        <a class="card" href="voix/">
-          <span class="ico">🗣️</span>
-          <h3>Lecture vocale</h3>
-          <p>Abonnements, bits, raids et récompenses de points de chaîne lus à voix haute pendant que tu joues. Tu choisis ce qui est lu.</p>
-          <span class="go">Ouvrir →</span>
-        </a>
-        <a class="card" href="images/?tab=t-planning">
-          <span class="ico">📅</span>
-          <h3>Planning et « En live »</h3>
-          <p>Ton planning de la semaine et ton visuel « Je suis en live », prêts à poster sur Insta, X ou Discord.</p>
-          <span class="go">Ouvrir →</span>
-        </a>
-        <a class="card" href="images/">
-          <span class="ico">🖼️</span>
-          <h3>Atelier images</h3>
-          <p>Emotes et badges aux bonnes tailles, panneaux de profil, bannières. Tout dans ton navigateur.</p>
-          <span class="go">Ouvrir →</span>
-        </a>
-        <a class="card" href="connexion/">
-          <span class="ico">🔌</span>
-          <h3>Connexions</h3>
-          <p>Relie Twitch et StreamElements pour les follows, tous les points de chaîne et les dons.</p>
-          <span class="go">Ouvrir →</span>
-        </a>
-        <a class="card" href="transitions/">
-          <span class="ico">🎬</span>
-          <h3>Transitions de scène</h3>
-          <p>Une transition animée entre tes scènes OBS, assortie à ton pack, avec ton pseudo ou ton logo.</p>
-          <span class="go">Ouvrir →</span>
-        </a>
-        <a class="card" href="debuter/">
-          <span class="ico">🚀</span>
-          <h3>Débuter le stream</h3>
-          <p>Le guide pas à pas : installer OBS, le régler, relier Twitch et lancer ton premier live.</p>
-          <span class="go">Ouvrir →</span>
-        </a>
-        <div class="card soon">
-          <span class="tag">Bientôt</span>
-          <h3>YouTube et Kick</h3>
-          <p>Ton tchat YouTube et Kick à l'écran, en plus de Twitch.</p>
-        </div>
-        <div class="card soon">
-          <span class="tag">Bientôt</span>
-          <h3>Tchat sur un seul écran</h3>
-          <p>Une petite appli : ton tchat dans une fenêtre transparente, toujours visible pendant que tu joues.</p>
+        <div class="path">
+          <span class="kicker">Je personnalise mon stream</span>
+          <h2>Tout ton habillage, assorti</h2>
+          <p>Choisis un pack, entre ta chaîne : le kit complet te donne toutes tes scènes OBS (début, live, pause, fin) avec des overlays qui vont ensemble. Ou ouvre directement l'outil qu'il te faut.</p>
+          <div class="actions"><a class="btn" href="kit/"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>Créer mon kit</a><a class="btn ghost" href="#outils">Voir les outils</a></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="how">
+  <section class="section">
     <div class="wrap">
-      <h2 data-i18n="home.how">Comment ça marche</h2>
+      <div class="lib-head">
+        <div><h2 class="h2">12 packs assortis</h2><p class="sub">Un style, appliqué partout : écrans d'attente, overlays, cadre caméra et transitions. Survole pour voir la scène de live.</p></div>
+        <a class="btn ghost" href="kit/">Choisir mon pack<svg class="ic" aria-hidden="true"><use href="#i-arrowRight"/></svg></a>
+      </div>
+      <div class="packs-row" id="packs-row"></div>
+    </div>
+  </section>
+
+  <section class="section" id="outils">
+    <div class="wrap">
+      <div class="lib-head">
+        <div><h2 class="h2">Tous les outils</h2><p class="sub">Chaque outil se règle en direct et donne un lien à coller dans OBS ou Streamlabs.</p></div>
+      </div>
+      <div class="lib-tools">
+        <label class="search">
+          <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+          <input type="search" id="q" placeholder="Rechercher un outil (alertes, sondage, cadre…)" aria-label="Rechercher un outil" autocomplete="off">
+        </label>
+        <div class="cats" id="cats" role="tablist" aria-label="Catégories"></div>
+      </div>
+      <div id="library" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="h2" style="margin-bottom:18px">Comment ça marche</h2>
       <div class="how-grid">
-        <div class="how-step"><b>1</b><h3 data-i18n="how.1">Personnalise</h3><p data-i18n="how.1d">Couleurs, style, animation : tu vois le résultat en direct.</p></div>
-        <div class="how-step"><b>2</b><h3 data-i18n="how.2">Copie le lien</h3><p data-i18n="how.2d">Tes réglages sont dans le lien. Pas de compte, rien n'est stocké chez nous.</p></div>
-        <div class="how-step"><b>3</b><h3 data-i18n="how.3">Colle-le dans OBS</h3><p data-i18n="how.3d">Ajoute une source « Navigateur », colle le lien. Ça marche aussi avec Streamlabs.</p></div>
+        <div class="how-step"><span class="num">1</span><div><h3>Personnalise</h3><p>Couleurs, style, animation : tu vois le résultat en direct.</p></div></div>
+        <div class="how-step"><span class="num">2</span><div><h3>Copie le lien</h3><p>Tes réglages sont dans le lien. Pas de compte pour les outils qui n'en ont pas besoin.</p></div></div>
+        <div class="how-step"><span class="num">3</span><div><h3>Colle-le dans OBS</h3><p>Ajoute une source « Navigateur », colle le lien. Ça marche aussi avec Streamlabs.</p></div></div>
       </div>
     </div>
   </section>
@@ -380,24 +230,118 @@ try{var k='sk-scroll:'+location.pathname,n=performance.getEntriesByType&&perform
 
 <footer class="foot">
   <div class="wrap">
-    <span data-i18n="foot.free">Skelvo Stream, 100 % gratuit. Fait par <a href="https://skelvo.fr/">Skelvo</a>.</span>
-    <a href="https://skelvo.fr/mentions-legales.html" data-i18n="foot.legal">Mentions légales</a>
+    <span>Skelvo Stream, 100 % gratuit. Fait par <a href="https://skelvo.fr/">Skelvo</a>.</span>
+    <nav class="foot-links" aria-label="Liens de bas de page">
+      <a href="debuter/">Débuter</a>
+      <a href="connexion/">Connexions</a>
+      <a href="confidentialite/">Confidentialité</a>
+      <a href="https://skelvo.fr/mentions-legales.html">Mentions légales</a>
+    </nav>
   </div>
 </footer>
 
+<script src="assets/icons.js?v=1"></script>
 <script src="assets/packs.js?v=1"></script>
-<script src="assets/lang-en.js?v=2"></script>
-<script src="assets/app.js?v=28"></script>
+<script src="assets/tools.js?v=1"></script>
+<script src="assets/lang-en.js?v=3"></script>
+<script src="assets/app.js?v=29"></script>
 <script>
-  // Miniatures des packs dans le bloc Kit
-  (function(){ var box = document.getElementById('kit-packs'); if (!box || !window.SK_PACKS) return;
-    SK_PACKS.slice(0, 12).forEach(function(p){ var s = document.createElement('span'); s.style.backgroundImage = 'url(assets/bg/' + p.id + '-mini.webp)'; s.title = p.label; box.appendChild(s); }); })();
-  // Réduit la scène de démo à la largeur disponible
-  (function(){
-    var demo = document.querySelector('.hero-demo'), scene = document.getElementById('scene');
-    if (!demo || !scene || !window.ResizeObserver) return;
-    new ResizeObserver(function(){ scene.style.transform = 'scale(' + demo.clientWidth / 1280 + ')'; }).observe(demo);
-  })();
+(function(){
+  'use strict';
+  var EN = SK.lang === 'en';
+  function $(id){ return document.getElementById(id); }
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  /* ---------- Démo : réduite à la taille du bloc, chargée après la page ---------- */
+  var demo = $('demo'), scene = $('scene');
+  if (window.ResizeObserver) new ResizeObserver(function(){ scene.style.transform = 'scale(' + demo.clientWidth / 1280 + ')'; }).observe(demo);
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function loadDemo(){ scene.querySelectorAll('iframe[data-src]').forEach(function(f){ f.src = f.dataset.src + (EN ? '&lang=en' : ''); f.removeAttribute('data-src'); }); }
+  if (reduce){ demo.style.backgroundImage = 'url(assets/thumbs/packs/lavande-live.webp)'; scene.remove(); }
+  else if (document.readyState === 'complete') setTimeout(loadDemo, 200); else addEventListener('load', function(){ setTimeout(loadDemo, 200); });
+
+  /* ---------- Packs : vrais aperçus des scènes ---------- */
+  (SK_PACKS || []).slice(0, 8).forEach(function(p){
+    var a = el('a', 'pk'); a.href = 'kit/?pack=' + p.id;
+    var i1 = new Image(); i1.src = 'assets/thumbs/packs/' + p.id + '-start.webp'; i1.alt = ''; i1.loading = 'lazy'; i1.width = 800; i1.height = 450;
+    var i2 = new Image(); i2.src = 'assets/thumbs/packs/' + p.id + '-live.webp'; i2.alt = ''; i2.loading = 'lazy'; i2.className = 'alt';
+    a.appendChild(i1); a.appendChild(i2); a.appendChild(el('span', '', SK.tr(p.label)));
+    a.setAttribute('aria-label', 'Pack ' + SK.tr(p.label));
+    $('packs-row').appendChild(a);
+  });
+
+  /* ---------- Bibliothèque : recherche, catégories, favoris, récents ---------- */
+  var THUMBS = { cadre: 1, tchat: 1, alertes: 1, ecrans: 1, musique: 1, 'sous-titres': 1, horloge: 1, derniers: 1, epingle: 1, sondage: 1, giveaway: 1, sons: 1, classement: 1, jeux: 1, bingo: 1, objectif: 1, minuteur: 1, compteur: 1, kit: 1, transitions: 1 };
+  var favs = SK.store.get('sk-favs') || [], recent = SK.store.get('sk-recent') || [];
+  var state = { q: '', cat: 'all' };
+  function norm(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function byId(id){ return SK_TOOLS.filter(function(t){ return t.id === id; })[0]; }
+
+  var CATS = [{ id: 'all', name: 'Tout' }, { id: 'fav', name: 'Favoris', icon: 'star' }].concat(SK_CATS);
+  CATS.forEach(function(c){
+    var b = el('button', 'chip'); b.type = 'button'; b.dataset.cat = c.id; b.setAttribute('role', 'tab');
+    if (c.icon) b.appendChild(SK_ICON(c.icon));
+    b.appendChild(document.createTextNode(SK.tr(c.name)));
+    b.addEventListener('click', function(){ state.cat = c.id; render(); });
+    $('cats').appendChild(b);
+  });
+
+  function card(t){
+    var art = el('article', 'tool' + (t.status === 'soon' ? ' soon' : ''));
+    var a = el(t.status === 'soon' ? 'div' : 'a'); if (t.status !== 'soon') a.href = t.id + '/';
+    var th = el('div', 'th' + (THUMBS[t.id] ? '' : ' ill'));
+    if (THUMBS[t.id]){ var im = new Image(); im.src = 'assets/thumbs/' + (EN ? 'en/' : '') + t.id + '.webp'; im.alt = ''; im.loading = 'lazy'; im.width = 640; im.height = 400; th.appendChild(im); }
+    else th.appendChild(SK_ICON(t.icon));
+    a.appendChild(th);
+    var body = el('div', 'body'); var h = el('h3'); h.appendChild(SK_ICON(t.icon)); h.appendChild(document.createTextNode(SK.tr(t.name))); body.appendChild(h);
+    body.appendChild(el('p', '', SK.tr(t.desc)));
+    var badges = el('div', 'badges');
+    if (t.status === 'soon') badges.appendChild(el('span', 'badge', SK.tr('Bientôt')));
+    else if (t.conn === 'optional'){ var bd = el('span', 'badge badge-twitch'); bd.appendChild(SK_ICON('twitch')); bd.appendChild(document.createTextNode(SK.tr('Plus avec Twitch connecté'))); badges.appendChild(bd); }
+    else if (t.id !== 'connexion' && t.cat !== 'create') badges.appendChild(el('span', 'badge badge-ok', SK.tr('Sans connexion')));
+    if (badges.children.length) body.appendChild(badges);
+    a.appendChild(body); art.appendChild(a);
+    if (t.status !== 'soon'){
+      var on = favs.indexOf(t.id) >= 0;
+      var f = el('button', 'icon-btn fav' + (on ? ' on' : '')); f.type = 'button'; f.setAttribute('aria-pressed', String(on));
+      f.setAttribute('aria-label', SK.tr(on ? 'Retirer des favoris' : 'Ajouter aux favoris') + ' – ' + SK.tr(t.name));
+      f.appendChild(SK_ICON('star'));
+      f.addEventListener('click', function(){ var i = favs.indexOf(t.id); if (i >= 0) favs.splice(i, 1); else favs.push(t.id); SK.store.set('sk-favs', favs); render(); });
+      art.appendChild(f);
+    }
+    return art;
+  }
+  function grid(list){ var g = el('div', 'tools-grid'); list.forEach(function(t){ g.appendChild(card(t)); }); return g; }
+  function group(title, icon, list){
+    var s = el('div', 'group'); var h = el('h3', 'group-title'); if (icon) h.appendChild(SK_ICON(icon)); h.appendChild(document.createTextNode(title)); s.appendChild(h); s.appendChild(grid(list)); return s;
+  }
+  function render(){
+    $('cats').querySelectorAll('.chip').forEach(function(b){ var on = b.dataset.cat === state.cat; b.setAttribute('aria-selected', String(on)); b.classList.toggle('on', on); });
+    var lib = $('library'); lib.textContent = '';
+    var q = norm(state.q).trim();
+    var list = SK_TOOLS.filter(function(t){
+      if (state.cat === 'fav' && favs.indexOf(t.id) < 0) return false;
+      if (state.cat !== 'all' && state.cat !== 'fav' && t.cat !== state.cat) return false;
+      if (!q) return true;
+      var hay = norm([t.name, t.desc, t.k, SK.tr(t.name), SK.tr(t.desc)].join(' '));
+      return q.split(/\s+/).every(function(w){ return hay.indexOf(w) >= 0; });
+    });
+    if (!list.length){ lib.appendChild(el('p', 'empty-lib', state.cat === 'fav' && !q ? SK.tr('Pas encore de favoris : touche l\'étoile d\'un outil pour le garder ici.') : SK.tr('Aucun outil ne correspond. Essaie un autre mot.'))); return; }
+    if (q || state.cat !== 'all'){ lib.appendChild(grid(list)); return; }
+    var rec = recent.map(byId).filter(function(t){ return t && t.status !== 'soon'; }).slice(0, 4);
+    if (rec.length) lib.appendChild(group(SK.tr('Récemment utilisés'), 'history', rec));
+    var fv = favs.map(byId).filter(Boolean);
+    if (fv.length) lib.appendChild(group(SK.tr('Mes favoris'), 'star', fv));
+    SK_CATS.forEach(function(c){
+      var l = SK_TOOLS.filter(function(t){ return t.cat === c.id && t.status !== 'soon'; });
+      if (l.length) lib.appendChild(group(SK.tr(c.name), c.icon, l));
+    });
+    var soon = SK_TOOLS.filter(function(t){ return t.status === 'soon'; });
+    if (soon.length) lib.appendChild(group(SK.tr('En préparation'), 'sparkles', soon));
+  }
+  var qt; $('q').addEventListener('input', function(e){ clearTimeout(qt); qt = setTimeout(function(){ state.q = e.target.value; render(); }, 120); });
+  render();
+})();
 </script>
 </body>
 </html>

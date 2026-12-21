@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Confidentialité — Skelvo Stream</title>
+<meta name="description" content="Ce que Skelvo Stream garde dans ton navigateur, ce qu'il envoie à des services extérieurs, et comment tout effacer." />
+<link rel="canonical" href="https://skelvo.fr/skelvo-stream/confidentialite/">
+<meta name="theme-color" content="#0c0b14">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css?v=17">
+<style>
+  .doc{ max-width: 760px; padding: 24px 0 70px; }
+  .doc h1{ font-size: clamp(1.9rem, 4vw, 2.6rem); margin: 8px 0 10px; }
+  .doc h2{ font-size: 1.25rem; margin: 34px 0 10px; display: flex; align-items: center; gap: 10px; }
+  .doc h2 .ic{ color: var(--accent-2); }
+  .doc p, .doc li{ color: #d9d3f0; }
+  .doc ul{ padding-left: 20px; display: grid; gap: 6px; }
+  .tbl{ width: 100%; border-collapse: collapse; font-size: .92rem; margin-top: 8px; }
+  .tbl th, .tbl td{ text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+  .tbl th{ color: var(--muted); font-weight: 600; font-size: .82rem; }
+  .tbl td:first-child{ font-weight: 600; color: var(--text); white-space: nowrap; }
+  @media (max-width: 560px){ .tbl td:first-child{ white-space: normal; } }
+  .reset{ margin-top: 14px; padding: 16px; border-radius: var(--r-md); background: var(--panel); border: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+  .reset p{ margin: 0; flex: 1; min-width: 220px; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Skelvo Stream, accueil"><span class="brand-mark" aria-hidden="true"></span>Skelvo Stream</a>
+    <nav class="topnav" aria-label="Navigation principale"><a href="../">Tous les outils</a></nav>
+  </div>
+</header>
+
+<main class="wrap doc" id="contenu">
+  <span class="kicker">Confidentialité</span>
+  <h1>Tes données, simplement</h1>
+  <p>Skelvo Stream n'a ni compte, ni publicité, ni outil de mesure d'audience. Mais certains outils doivent parler à des services extérieurs (Twitch, par exemple) : voici exactement lesquels, et pourquoi.</p>
+
+  <h2><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Ce qui reste dans ton navigateur</h2>
+  <p>Ces données sont gardées dans le stockage local de ton navigateur (et dans celui d'OBS pour les overlays). Elles ne sont envoyées nulle part.</p>
+  <ul>
+    <li>les réglages de chaque outil, pour les retrouver la prochaine fois ;</li>
+    <li>ta langue, tes outils favoris et les outils récemment utilisés ;</li>
+    <li>dans OBS : les compteurs, minuteurs, objectifs, grilles de bingo, statistiques du live (messages par viewer) et derniers événements, pour qu'ils survivent à un redémarrage.</li>
+  </ul>
+  <p>Aucun jeton de connexion n'est gardé dans ton navigateur. La clé StreamElements n'est jamais enregistrée : elle est seulement ajoutée au lien OBS de l'outil concerné.</p>
+  <div class="reset">
+    <p><b>Tout effacer de ce navigateur</b><br><small class="sk-muted">Réglages, favoris, récents et données des aperçus. Pour OBS, supprime la source ou utilise « Actualiser le cache » dans ses propriétés.</small></p>
+    <button type="button" class="btn ghost" id="wipe"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg>Effacer mes données locales</button>
+  </div>
+
+  <h2><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>Ce qui est envoyé à des services extérieurs</h2>
+  <table class="tbl">
+    <thead><tr><th scope="col">Service</th><th scope="col">Quand</th><th scope="col">Ce qui est envoyé</th></tr></thead>
+    <tbody>
+      <tr><td>Twitch</td><td>Outils qui lisent le tchat</td><td>Connexion anonyme en lecture au tchat de la chaîne indiquée (aucun compte utilisé).</td></tr>
+      <tr><td>Serveur Skelvo (Cloudflare)</td><td>Si tu connectes ta chaîne Twitch</td><td>Ton identifiant et ton pseudo Twitch, tes jetons Twitch (chiffrés), et un cookie de session sur api.skelvo.fr. Supprimé avec « Se déconnecter ».</td></tr>
+      <tr><td>7TV, BetterTTV, FrankerFaceZ</td><td>Emotes du tchat</td><td>L'identifiant de la chaîne, pour charger ses emotes.</td></tr>
+      <tr><td>Last.fm</td><td>Musique en cours</td><td>Ton pseudo Last.fm, pour lire le morceau en cours.</td></tr>
+      <tr><td>StreamElements</td><td>Dons (si tu colles ta clé)</td><td>Ta clé, directement depuis OBS vers StreamElements.</td></tr>
+      <tr><td>PeerJS</td><td>Sous-titres en direct</td><td>Un code de salle aléatoire pour relier la page micro à OBS. Le texte passe ensuite en direct entre les deux.</td></tr>
+      <tr><td>Google</td><td>Toutes les pages</td><td>Les polices d'écriture (Google Fonts) ; la reconnaissance vocale de Chrome pour les sous-titres.</td></tr>
+      <tr><td>GitHub Pages</td><td>Toutes les pages</td><td>Hébergement du site (journaux techniques de l'hébergeur, comme pour tout site).</td></tr>
+    </tbody>
+  </table>
+
+  <h2><svg class="ic" aria-hidden="true"><use href="#i-twitch"/></svg>Connexion Twitch</h2>
+  <p>La connexion demande seulement deux permissions : voir qui suit ta chaîne et voir les récompenses de points de chaîne utilisées. Skelvo Stream ne peut ni écrire dans ton tchat, ni modifier ta chaîne, ni voir tes revenus. Tu peux te déconnecter à tout moment depuis la page <a href="../connexion/">Connexions</a> (la connexion est alors supprimée et révoquée chez Twitch), ou retirer l'accès depuis Twitch : Paramètres → Connexions.</p>
+
+  <h2><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>Tes droits</h2>
+  <p>Conformément au RGPD, tu peux demander l'accès, la rectification ou la suppression des données qui te concernent en écrivant à <a href="mailto:skelvo.web@gmail.com">skelvo.web@gmail.com</a>. Éditeur et hébergeur : voir les <a href="https://skelvo.fr/mentions-legales.html">mentions légales</a>.</p>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Skelvo Stream, 100 % gratuit. Fait par <a href="https://skelvo.fr/">Skelvo</a>.</span>
+    <a href="../">Tous les outils</a>
+  </div>
+</footer>
+<script src="../assets/icons.js?v=1"></script>
+<script src="../assets/lang-en.js?v=3"></script>
+<script src="../assets/app.js?v=29"></script>
+<script>
+  document.getElementById('wipe').addEventListener('click', function(){
+    if (!confirm(SK.tr('Effacer tous les réglages, favoris et données de Skelvo Stream dans ce navigateur ?'))) return;
+    var pre = /^\/stream-beta\//.test(location.pathname) ? 'beta:' : '';
+    try {
+      Object.keys(localStorage).forEach(function(k){ if (k.indexOf(pre + 'sk-') === 0 || (pre === '' && k.indexOf('sk-') === 0)) localStorage.removeItem(k); });
+      Object.keys(sessionStorage).forEach(function(k){ if (k.indexOf('sk-') === 0) sessionStorage.removeItem(k); });
+    } catch(e){}
+    SK.toast(SK.tr('Données locales effacées'));
+  });
+</script>
+</body>
+</html>

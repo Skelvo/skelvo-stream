@@ -1,0 +1,5 @@
+Tout effacer de ce navigateur ⇒ Erase everything from this browser
+Réglages, favoris, récents et données des aperçus. Pour OBS, supprime la source ou utilise « Actualiser le cache » dans ses propriétés. ⇒ Settings, favorites, recent tools and preview data. For OBS, remove the source or use “Refresh cache of current page” in its properties.
+Ce que Skelvo Stream pourra faire : ⇒ What Skelvo Stream will be able to do:
+Liens OBS connectés ⇒ Connected OBS links
+Chaque outil a sa propre clé, qui permet seulement de recevoir les follows et les points de chaîne. Si un lien a été montré en live, régénère-les : les anciens arrêtent de marcher tout de suite. ⇒ Each tool has its own key, which only allows receiving follows and channel points. If a link was shown on stream, regenerate them: the old ones stop working right away.

@@ -1,0 +1,58 @@
+Confidentialité — Skelvo Stream ⇒ Privacy — Skelvo Stream
+Tes données, simplement ⇒ Your data, simply
+Skelvo Stream n'a ni compte, ni publicité, ni outil de mesure d'audience. Mais certains outils doivent parler à des services extérieurs (Twitch, par exemple) : voici exactement lesquels, et pourquoi. ⇒ Skelvo Stream has no accounts, no ads and no audience tracking. But some tools have to talk to outside services (Twitch, for example): here's exactly which ones, and why.
+Ce qui reste dans ton navigateur ⇒ What stays in your browser
+Ces données sont gardées dans le stockage local de ton navigateur (et dans celui d'OBS pour les overlays). Elles ne sont envoyées nulle part. ⇒ This data is kept in your browser's local storage (and in OBS's, for overlays). It isn't sent anywhere.
+les réglages de chaque outil, pour les retrouver la prochaine fois ; ⇒ each tool's settings, so you find them next time;
+ta langue, tes outils favoris et les outils récemment utilisés ; ⇒ your language, your favorite tools and recently used tools;
+dans OBS : les compteurs, minuteurs, objectifs, grilles de bingo, statistiques du live (messages par viewer) et derniers événements, pour qu'ils survivent à un redémarrage. ⇒ in OBS: counters, timers, goals, bingo grids, stream statistics (messages per viewer) and latest events, so they survive a restart.
+Aucun jeton de connexion n'est gardé dans ton navigateur. La clé StreamElements n'est jamais enregistrée : elle est seulement ajoutée au lien OBS de l'outil concerné. ⇒ No login token is kept in your browser. The StreamElements key is never saved: it's only added to the OBS link of the tool that needs it.
+<b>Tout effacer de ce navigateur</b><br><small>Réglages, favoris, récents et données des aperçus. Pour OBS, supprime la source ou utilise « Actualiser le cache » dans ses propriétés.</small> ⇒ <b>Erase everything from this browser</b><br><small>Settings, favorites, recent tools and preview data. For OBS, remove the source or use “Refresh cache of current page” in its properties.</small>
+Effacer mes données locales ⇒ Erase my local data
+Ce qui est envoyé à des services extérieurs ⇒ What is sent to outside services
+Service ⇒ Service
+Quand ⇒ When
+Ce qui est envoyé ⇒ What is sent
+Outils qui lisent le tchat ⇒ Tools that read the chat
+Connexion anonyme en lecture au tchat de la chaîne indiquée (aucun compte utilisé). ⇒ Anonymous read-only connection to the given channel's chat (no account used).
+Serveur Skelvo (Cloudflare) ⇒ Skelvo server (Cloudflare)
+Si tu connectes ta chaîne Twitch ⇒ If you connect your Twitch channel
+Ton identifiant et ton pseudo Twitch, tes jetons Twitch (chiffrés), et un cookie de session sur api.skelvo.fr. Supprimé avec « Se déconnecter ». ⇒ Your Twitch ID and username, your Twitch tokens (encrypted), and a session cookie on api.skelvo.fr. Deleted with “Log out”.
+Emotes du tchat ⇒ Chat emotes
+L'identifiant de la chaîne, pour charger ses emotes. ⇒ The channel ID, to load its emotes.
+Ton pseudo Last.fm, pour lire le morceau en cours. ⇒ Your Last.fm username, to read the current track.
+Dons (si tu colles ta clé) ⇒ Donations (if you paste your key)
+Ta clé, directement depuis OBS vers StreamElements. ⇒ Your key, straight from OBS to StreamElements.
+Un code de salle aléatoire pour relier la page micro à OBS. Le texte passe ensuite en direct entre les deux. ⇒ A random room code to link the mic page to OBS. The text then travels directly between the two.
+Toutes les pages ⇒ All pages
+Les polices d'écriture (Google Fonts) ; la reconnaissance vocale de Chrome pour les sous-titres. ⇒ Fonts (Google Fonts); Chrome's speech recognition for captions.
+Hébergement du site (journaux techniques de l'hébergeur, comme pour tout site). ⇒ Site hosting (the host's technical logs, as for any website).
+Connexion Twitch ⇒ Twitch connection
+La connexion demande seulement deux permissions : voir qui suit ta chaîne et voir les récompenses de points de chaîne utilisées. Skelvo Stream ne peut ni écrire dans ton tchat, ni modifier ta chaîne, ni voir tes revenus. Tu peux te déconnecter à tout moment depuis la page <a>Connexions</a> (la connexion est alors supprimée et révoquée chez Twitch), ou retirer l'accès depuis Twitch : Paramètres → Connexions. ⇒ The connection only asks for two permissions: seeing who follows your channel and seeing which channel point rewards are redeemed. Skelvo Stream can't write in your chat, change your channel or see your revenue. You can log out at any time from the <a>Connections</a> page (the connection is then deleted and revoked on Twitch), or remove access from Twitch: Settings → Connections.
+Tes droits ⇒ Your rights
+Conformément au RGPD, tu peux demander l'accès, la rectification ou la suppression des données qui te concernent en écrivant à <a>skelvo.web@gmail.com</a>. Éditeur et hébergeur : voir les <a>mentions légales</a>. ⇒ Under the GDPR, you can request access to, correction of or deletion of your data by writing to <a>skelvo.web@gmail.com</a>. Publisher and host: see the <a>legal notice</a>.
+Effacer tous les réglages, favoris et données de Skelvo Stream dans ce navigateur ? ⇒ Erase all Skelvo Stream settings, favorites and data in this browser?
+Données locales effacées ⇒ Local data erased
+# Connexion (nouvelle version)
+Débloque les <b>alertes de follow</b> et <b>toutes les récompenses de points de chaîne</b>, même sans message (alertes, voix, derniers et tops, sons du tchat). Le tchat, les abonnements, les bits et les raids marchent déjà sans connexion. ⇒ Unlocks <b>follow alerts</b> and <b>all channel point rewards</b>, even without a message (alerts, text-to-speech, latest and tops, chat sounds). Chat, subs, bits and raids already work without connecting.
+<b>Ce que Skelvo Stream pourra faire :</b> ⇒ <b>What Skelvo Stream will be able to do:</b>
+voir qui suit ta chaîne (permission Twitch « moderator:read:followers ») ; ⇒ see who follows your channel (Twitch permission “moderator:read:followers”);
+voir les récompenses de points de chaîne utilisées (« channel:read:redemptions »). ⇒ see which channel point rewards are redeemed (“channel:read:redemptions”).
+<b>Ce qu'il ne pourra jamais faire :</b> écrire dans ton tchat, bannir, changer ton titre, voir tes revenus ou tes messages privés. ⇒ <b>What it can never do:</b> write in your chat, ban people, change your title, or see your revenue or private messages.
+<b>Liens OBS connectés</b><small>Chaque outil a sa propre clé, qui permet seulement de recevoir les follows et les points de chaîne. Si un lien a été montré en live, régénère-les : les anciens arrêtent de marcher tout de suite.</small> ⇒ <b>Connected OBS links</b><small>Each tool has its own key, which only allows receiving follows and channel points. If a link was shown on stream, regenerate them: the old ones stop working right away.</small>
+Régénérer tous les liens ⇒ Regenerate all links
+Ta connexion Twitch est gardée chiffrée sur le serveur de Skelvo Stream (Cloudflare), jamais dans ton navigateur ni dans tes liens OBS. « Se déconnecter » la supprime et la révoque chez Twitch. Tu peux aussi la retirer depuis Twitch : Paramètres → Connexions. ⇒ Your Twitch connection is kept encrypted on the Skelvo Stream server (Cloudflare), never in your browser or your OBS links. “Log out” deletes it and revokes it on Twitch. You can also remove it from Twitch: Settings → Connections.
+Reconnecter ⇒ Reconnect
+Autorisation retirée sur Twitch ⇒ Access removed on Twitch
+Le serveur de connexion ne répond pas pour le moment. Le reste de Skelvo Stream marche normalement. ⇒ The login server isn't responding right now. The rest of Skelvo Stream works normally.
+Connexion vérifiée toutes les heures auprès de Twitch. ⇒ Connection checked with Twitch every hour.
+Connecté ! Recopie tes liens dans OBS ⇒ Connected! Copy your links into OBS again
+Connexion annulée ⇒ Login cancelled
+Connexion expirée ou déjà utilisée : réessaie ⇒ Login expired or already used: try again
+Twitch n'a pas donné les autorisations nécessaires ⇒ Twitch didn't grant the required permissions
+Twitch a refusé la connexion : réessaie ⇒ Twitch refused the login: try again
+Déconnecté : connexion supprimée et révoquée chez Twitch ⇒ Logged out: connection deleted and revoked on Twitch
+Le serveur ne répond pas : réessaie ⇒ The server isn't responding: try again
+Anciens liens désactivés. Recopie tes liens dans OBS ⇒ Old links disabled. Copy your links into OBS again
+Impossible pour le moment : réessaie ⇒ Not possible right now: try again
+✅ Twitch connecté : <b></b>. Les follows et tous les points de chaîne sont inclus dans ce lien, avec une clé limitée et révocable. <a>Gérer</a> ⇒ ✅ Twitch connected: <b></b>. Follows and all channel point rewards are included in this link, with a limited, revocable key. <a>Manage</a>
