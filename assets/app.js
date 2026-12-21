@@ -12,6 +12,8 @@
    ========================================================================== */
 (function(){
   'use strict';
+  // la version bêta (skelvo.fr/stream-beta) a ses propres données locales
+  var NS = (/^\/stream-beta\//.test(location.pathname) ? 'beta:' : '');
 
   var SK = window.SK = window.SK || {};
   /* Identifiant de l'appli Twitch de Skelvo Stream (dev.twitch.tv), pour « Se connecter avec Twitch » */
@@ -20,9 +22,9 @@
 
   /* ---------- Stockage local (protégé : navigation privée, OBS…) ---------- */
   SK.store = {
-    get: function(k){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch(e){ return null; } },
-    set: function(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
-    del: function(k){ try { localStorage.removeItem(k); } catch(e){} }
+    get: function(k){ try { var v = localStorage.getItem(NS + k); return v ? JSON.parse(v) : null; } catch(e){ return null; } },
+    set: function(k, v){ try { localStorage.setItem(NS + k, JSON.stringify(v)); } catch(e){} },
+    del: function(k){ try { localStorage.removeItem(NS + k); } catch(e){} }
   };
 
   /* ---------- Traduction ----------

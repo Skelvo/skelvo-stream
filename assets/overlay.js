@@ -4,6 +4,8 @@
    ========================================================================== */
 (function(){
   'use strict';
+  // la version bêta (skelvo.fr/stream-beta) a ses propres données locales
+  var NS = (/^\/stream-beta\//.test(location.pathname) ? 'beta:' : '');
   var O = window.SKO = {};
 
   /* Langue : ?lang=en dans le lien OBS, ou celle de l'éditeur pour l'aperçu. */
@@ -11,7 +13,7 @@
     var l = new URLSearchParams(location.search).get('lang');
     // aperçu dans un éditeur (iframe) : même choix de langue que le site
     if (!l && window.parent !== window){
-      try { l = (window.parent.SK && window.parent.SK.lang) || JSON.parse(localStorage.getItem('sk-lang') || 'null') || (/^fr/i.test(navigator.language || 'fr') ? 'fr' : 'en'); } catch(e){}
+      try { l = (window.parent.SK && window.parent.SK.lang) || JSON.parse(localStorage.getItem(NS + 'sk-lang') || 'null') || (/^fr/i.test(navigator.language || 'fr') ? 'fr' : 'en'); } catch(e){}
     }
     return l === 'en' ? 'en' : 'fr';
   })();
@@ -90,9 +92,9 @@
 
   // Stockage local : dans OBS, il survit aux redémarrages (même source, même adresse)
   O.store = {
-    get: function(k){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch(e){ return null; } },
-    set: function(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
-    del: function(k){ try { localStorage.removeItem(k); } catch(e){} }
+    get: function(k){ try { var v = localStorage.getItem(NS + k); return v ? JSON.parse(v) : null; } catch(e){ return null; } },
+    set: function(k, v){ try { localStorage.setItem(NS + k, JSON.stringify(v)); } catch(e){} },
+    del: function(k){ try { localStorage.removeItem(NS + k); } catch(e){} }
   };
 
   // Charge une police Google à la demande

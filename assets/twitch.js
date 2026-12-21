@@ -20,6 +20,7 @@
    ========================================================================== */
 (function(){
   'use strict';
+  var NS = (/^\/stream-beta\//.test(location.pathname) ? 'beta:' : '');
   // textes de démo traduits dans les overlays anglais (voir SKO.tr dans overlay.js)
   function L(s){ return window.SKO && window.SKO.tr ? window.SKO.tr(s) : s; }
   var T = window.SKT = {};
@@ -258,8 +259,8 @@
      partagent le même stockage (même site), d'où l'anti-doublon par
      identifiant de message. Données du jour + cumul du mois. */
   var BOTS = { nightbot: 1, streamelements: 1, streamlabs: 1, moobot: 1, fossabot: 1, wizebot: 1, sery_bot: 1, soundalerts: 1, kofistreambot: 1 };
-  function lsGet(k){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch(e){ return null; } }
-  function lsSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  function lsGet(k){ try { var v = localStorage.getItem(NS + k); return v ? JSON.parse(v) : null; } catch(e){ return null; } }
+  function lsSet(k, v){ try { localStorage.setItem(NS + k, JSON.stringify(v)); } catch(e){} }
   function dayKey(d){ d = d || new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   function monthKey(d){ d = d || new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1); }
   T.stats = {
@@ -291,7 +292,7 @@
       else if (x.type === 'raid'){ D.raids.push({ n: x.name, c: x.count }); D.raids = D.raids.slice(-20); }
       lsSet(dk, D);
     },
-    reset: function(ch){ ch = T.cleanChannel(ch); try { localStorage.removeItem('sk-stats:' + ch + ':' + dayKey()); } catch(e){} }
+    reset: function(ch){ ch = T.cleanChannel(ch); try { localStorage.removeItem(NS + 'sk-stats:' + ch + ':' + dayKey()); } catch(e){} }
   };
 
   /* ---------- Emotes 7TV / BTTV / FFZ ---------- */
