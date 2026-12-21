@@ -129,7 +129,7 @@
   });
   // Bouton ▶ de l'éditeur : jouer un son dans l'aperçu
   window.addEventListener('message', function(e){
-    if (e.origin !== location.origin || !e.data || e.data.type !== 'sk-sound') return;
+    if (e.origin !== location.origin || e.source !== window.parent || window.parent === window || !e.data || e.data.type !== 'sk-sound') return;
     var t = table(), snd = e.data.id ? { id: e.data.id, label: e.data.label } : t[e.data.cmd];
     if (snd){ if (snd.url) SKS.playUrl(snd.url, num(P.vol, 0, 100, 70) / 100); else SKS.play(snd.id, num(P.vol, 0, 100, 70) / 100); popup(snd, 'Test'); }
   });

@@ -191,7 +191,7 @@
     new URLSearchParams(location.search).forEach(function(v, k){ p[k] = v; });
     cb(Object.assign({}, defaults, p), false);
     window.addEventListener('message', function(e){
-      if (e.origin !== location.origin || !e.data || e.data.type !== 'sk-params') return;
+      if (e.origin !== location.origin || e.source !== window.parent || window.parent === window || !e.data || e.data.type !== 'sk-params' || typeof e.data.params !== 'object') return;
       cb(Object.assign({}, defaults, e.data.params), true);
     });
   };

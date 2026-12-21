@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Connexions Twitch et StreamElements — Skelvo Stream</title>
 <meta name="description" content="Relie ta chaîne Twitch et StreamElements à Skelvo Stream pour les alertes de follow, les points de chaîne et les dons." />
 <meta name="robots" content="noindex">
@@ -137,7 +137,7 @@
   }
   $('tw-login').addEventListener('click', function(){
     if (!CLIENT_ID){ SK.toast('La connexion Twitch arrive très bientôt'); return; }
-    var st = Math.random().toString(36).slice(2) + Date.now().toString(36); SK.store.set('sk-tw-state', st);
+    var rb = new Uint8Array(24); crypto.getRandomValues(rb); var st = Array.from(rb, function(b){ return ('0' + b.toString(16)).slice(-2); }).join(''); SK.store.set('sk-tw-state', st);
     location.href = 'https://id.twitch.tv/oauth2/authorize?' + new URLSearchParams({ client_id: CLIENT_ID, redirect_uri: REDIRECT, response_type: 'token', scope: SCOPES, state: st, force_verify: 'true' });
   });
   $('tw-logout').addEventListener('click', function(){

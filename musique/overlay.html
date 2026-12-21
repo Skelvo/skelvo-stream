@@ -95,7 +95,7 @@
     if (id !== current){
       current = id;
       setText(titleEl, track.title); setText(artistEl, track.artist);
-      artEl.style.backgroundImage = track.img ? 'url("' + track.img.replace(/"/g, '') + '")' : '';
+      var safe = SKO.safeImage(track.img); artEl.style.backgroundImage = safe ? 'url("' + safe + '")' : '';
       np.classList.remove('change'); void np.offsetWidth; np.classList.add('change');
     }
     np.classList.remove('hidden');

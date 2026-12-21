@@ -348,6 +348,9 @@
     function setStatus(cls, text){ statusEl.className = 'status ' + cls; statusEl.textContent = text; }
     window.addEventListener('message', function(e){
       if (e.origin !== location.origin || !e.data || e.data.type !== 'sk-status') return;
+      var frames = document.querySelectorAll('iframe'), ok = false;
+      for (var i = 0; i < frames.length; i++) if (frames[i].contentWindow === e.source) ok = true;
+      if (!ok) return; // seul un aperçu de cette page peut donner son état
       var ch = e.data.channel ? '#' + e.data.channel : '';
       switch (e.data.state){
         case 'demo':       setStatus('demo', SK.t('st.demo', 'Aperçu de démonstration. Clique sur l\'autre bouton, en haut à droite, pour tester en vrai.')); break;
@@ -842,9 +845,7 @@
   restoreScroll();
   setTimeout(function(){ if (document.documentElement.classList.contains('sk-restoring')) restoreScroll(); }, 0);
 
-  /* Pas de zoom (comme sur Tribune) : iOS ignore parfois user-scalable=no,
-     on bloque donc aussi le pincement à la main. Le double-tap est bloqué en CSS. */
-  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function(t){ document.addEventListener(t, function(e){ e.preventDefault(); }, { passive: false }); });
-  document.addEventListener('touchmove', function(e){ if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  /* Zoom : autorisé (accessibilité). Seul le zoom accidentel au double-tap est
+     évité en CSS (touch-action: manipulation), le pincement reste possible. */
 
 })();

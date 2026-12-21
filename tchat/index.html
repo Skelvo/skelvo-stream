@@ -5,7 +5,7 @@
 <script>/* Retour au bon endroit : la page reste cachée le temps de se placer (voir assets/app.js) */
 try{var k='sk-scroll:'+location.pathname,n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(sessionStorage.getItem(k)&&!location.hash&&(!n||n.type==='navigate')){document.documentElement.classList.add('sk-restoring');setTimeout(function(){document.documentElement.classList.remove('sk-restoring')},1500)}}catch(e){}</script>
 <style>.sk-restoring body{visibility:hidden}</style>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Tchat Twitch sur ton stream, gratuit — Skelvo Stream</title>
 <meta name="description" content="Affiche ton tchat Twitch sur ton stream avec OBS ou Streamlabs : thèmes, emotes 7TV/BTTV/FFZ, badges. Gratuit, sans compte." />
 <link rel="canonical" href="https://skelvo.fr/skelvo-stream/tchat/">
@@ -212,7 +212,7 @@ try{var k='sk-scroll:'+location.pathname,n=performance.getEntriesByType&&perform
   // ---------- Statut renvoyé par l'overlay ----------
   function setStatus(cls, text){ statusEl.className = 'status ' + cls; statusEl.textContent = text; }
   window.addEventListener('message', function(e){
-    if (e.origin !== location.origin || !e.data || e.data.type !== 'sk-status') return;
+    if (e.origin !== location.origin || e.source !== iframe.contentWindow || !e.data || e.data.type !== 'sk-status') return;
     var ch = e.data.channel ? '#' + e.data.channel : '';
     switch (e.data.state){
       case 'demo':       setStatus('demo', SK.t('st.demo', 'Messages de démonstration. Passe sur « Mon vrai tchat » pour voir le tien.')); break;

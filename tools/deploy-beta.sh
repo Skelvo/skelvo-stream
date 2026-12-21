@@ -13,7 +13,7 @@ DEST="$SITE/stream-beta"
 MSG="${1:-Mise à jour de la bêta}"
 
 rm -rf "$DEST" && mkdir -p "$DEST"
-( cd "$SRC" && git ls-files -z | grep -zv -e '^tools/' -e '^README.md$' -e '^worker/' | xargs -0 -I{} cp --parents {} "$DEST/" )
+( cd "$SRC" && git ls-files -z | grep -zv -e '^tools/' -e '^README.md$' -e '^worker/' -e '^docs/' | xargs -0 -I{} cp --parents {} "$DEST/" )
 
 python3 - "$DEST" <<'PY'
 import sys, pathlib, re
